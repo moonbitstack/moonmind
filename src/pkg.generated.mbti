@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind"
+
+import {
+  "moonbitstack/moonmind/bt",
+  "moonbitstack/moonmind/hfsm",
+  "moonbitstack/moonmind/spec",
+}
+
+// Values
+pub fn blackboard() -> @spec.Blackboard
+
+pub fn hfsm(initial? : Int32) -> @hfsm.Hfsm
+
+pub fn parse_bt_xml(String) -> @bt.BehaviorTree raise @bt.BtError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

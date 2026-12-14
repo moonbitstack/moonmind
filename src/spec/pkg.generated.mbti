@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BbValue {
+  Bool(Bool)
+  Int(Int32)
+  Float(Double)
+  Str(String)
+}
+
+pub struct Blackboard {
+  entries : Map[String, BbValue]
+}
+pub fn Blackboard::get(Self, String) -> BbValue?
+pub fn Blackboard::get_bool(Self, String) -> Bool
+pub fn Blackboard::get_float(Self, String, default? : Double) -> Double
+pub fn Blackboard::new() -> Self
+pub fn Blackboard::set(Self, String, BbValue) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Status {
+  Running
+  Success
+  Failure
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Brain {
+  fn tick(Self, Double, Blackboard) -> Status
+}

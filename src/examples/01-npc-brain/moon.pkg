@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonmind",
+  "moonbitstack/moonmind/spec",
+  "moonbitstack/moonmind/bt",
+}
+
+pkgtype(kind: "executable")

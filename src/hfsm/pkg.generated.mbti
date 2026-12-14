@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/hfsm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmind/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Hfsm {
+  states : Array[StateDef]
+  transitions : Array[Transition]
+  mut current : Int32
+  history : Array[Int32]
+}
+pub fn Hfsm::add_state(Self, String, parent? : Int32?) -> Int32
+pub fn Hfsm::add_transition(Self, Int32, String, Int32, guard_fn? : (@spec.Blackboard) -> Bool) -> Unit
+pub fn Hfsm::current_state(Self) -> Int32
+pub fn Hfsm::dispatch(Self, String, @spec.Blackboard) -> Bool
+pub fn Hfsm::new(initial? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct StateDef {
+  id : Int32
+  name : String
+  parent : Int32?
+}
+
+pub struct Transition {
+  from : Int32
+  event : String
+  to : Int32
+  guard_fn : (@spec.Blackboard) -> Bool
+}
+
+// Type aliases
+
+// Traits

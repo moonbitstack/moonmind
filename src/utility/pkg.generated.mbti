@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/utility"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmind/spec",
+}
+
+// Values
+pub fn eval_curve(CurveKind, Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct AsyncDecisionSlot {
+  mut pending : Bool
+  mut prompt : String
+  mut result : String?
+}
+pub fn AsyncDecisionSlot::new() -> Self
+pub fn AsyncDecisionSlot::poll(Self) -> @spec.Status
+pub fn AsyncDecisionSlot::request(Self, String) -> Unit
+pub fn AsyncDecisionSlot::resolve(Self, String) -> Unit
+
+pub(all) struct Consideration {
+  name : String
+  weight : Double
+  curve : CurveKind
+  input_fn : (@spec.Blackboard) -> Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CurveKind {
+  Linear
+  Quadratic
+  Logistic(Double)
+  Inverse
+}
+
+pub(all) struct UtilityAction {
+  name : String
+  considerations : Array[Consideration]
+}
+pub fn UtilityAction::score(Self, @spec.Blackboard) -> Double
+
+pub struct UtilitySelector {
+  actions : Array[UtilityAction]
+}
+pub fn UtilitySelector::new(Array[UtilityAction]) -> Self
+pub fn UtilitySelector::select(Self, @spec.Blackboard) -> (String, Double)?
+
+// Type aliases
+
+// Traits

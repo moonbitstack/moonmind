@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/laws"
+
+// Values
+pub fn law_bt_node_index_valid(Int32, Int32) -> Bool
+
+pub fn law_hfsm_state_valid(Int32, Int32) -> Bool
+
+pub fn law_parallel_threshold(Int32, Int32) -> Bool
+
+pub fn law_tick_dt_nonneg(Int32) -> Bool
+
+pub fn law_utility_score_clamped(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

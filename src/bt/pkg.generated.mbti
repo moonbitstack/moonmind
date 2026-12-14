@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/bt"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmind/spec",
+  "moonbitstack/moonstl/seq",
+}
+
+// Values
+pub fn parse_bt_xml(String) -> BehaviorTree raise BtError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror BtError {
+  XmlParseError(String)
+  EmptyTree
+}
+
+// Types and methods
+pub struct ActionRegistry {
+  conditions : Map[String, (@spec.Blackboard) -> Bool]
+  actions : Map[String, (Double, @spec.Blackboard) -> @spec.Status]
+}
+pub fn ActionRegistry::new() -> Self
+pub fn ActionRegistry::register_action(Self, String, (Double, @spec.Blackboard) -> @spec.Status) -> Unit
+pub fn ActionRegistry::register_condition(Self, String, (@spec.Blackboard) -> Bool) -> Unit
+
+pub struct BehaviorTree {
+  arena : @seq.Arena[BtNode]
+  root : @seq.ArenaId[BtNode]
+}
+pub fn BehaviorTree::new(@seq.Arena[BtNode], @seq.ArenaId[BtNode]) -> Self
+pub fn BehaviorTree::tick(Self, Double, @spec.Blackboard, ActionRegistry) -> @spec.Status
+
+pub struct BtBrain {
+  tree : BehaviorTree
+  registry : ActionRegistry
+}
+pub fn BtBrain::new(BehaviorTree, ActionRegistry) -> Self
+pub fn BtBrain::tick(Self, Double, @spec.Blackboard) -> @spec.Status
+pub impl @spec.Brain for BtBrain
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BtNode {
+  Sequence(Array[@seq.ArenaId[BtNode]])
+  Selector(Array[@seq.ArenaId[BtNode]])
+  Parallel(children~ : Array[@seq.ArenaId[BtNode]], success_threshold~ : Int32)
+  Inverter(@seq.ArenaId[BtNode])
+  Repeat(child~ : @seq.ArenaId[BtNode], times~ : Int32)
+  Condition(String)
+  Action(String)
+}
+
+// Type aliases
+
+// Traits
