@@ -28,11 +28,7 @@ pub fn Hfsm::new(initial~ : Int32 = 0) -> Hfsm {
 }
 
 ///|
-pub fn Hfsm::add_state(
-  self : Hfsm,
-  name : String,
-  parent~ : Int32? = None,
-) -> Int32 {
+pub fn Hfsm::add_state(self : Hfsm, name : String, parent? : Int32) -> Int32 {
   let id = self.states.length()
   self.states.push({ id, name, parent, })
   id

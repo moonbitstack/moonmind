@@ -20,9 +20,9 @@ test "bt xml parser, inverter, blackboard and hfsm parent bubbling" {
 
   // HFSM parent bubbling: Alert(1) is child of Alive(0); Dead(2) reached on "fatal" from Alive
   let sm = @moonmind.hfsm(initial=1)
-  let alive = sm.add_state("Alive", parent=None)
-  let alert = sm.add_state("Alert", parent=Some(alive))
-  let dead = sm.add_state("Dead", parent=None)
+  let alive = sm.add_state("Alive")
+  let alert = sm.add_state("Alert", parent=alive)
+  let dead = sm.add_state("Dead")
   sm.add_transition(alive, "fatal", dead)
   assert_eq(sm.current_state(), alert)
   assert_true(sm.dispatch("fatal", bb))

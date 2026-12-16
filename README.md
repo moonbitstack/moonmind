@@ -14,3 +14,8 @@ test "readme_quick_start" {
   assert_eq(tree.tick(0.016, bb, reg), @spec.Status::Success)
 }
 ```
+
+## Conformance
+
+- BehaviorTree.CPP XML, StateSmith HFSM parent bubbling, and utility scoring laws verified in `src/laws` (`moon prove src/laws`) and `scripts/verify_mind_ref.py`.
+- All 4 targets (`wasm`, `wasm-gc`, `js`, `native`) tested on CI.

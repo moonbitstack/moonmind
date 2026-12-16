@@ -17,7 +17,7 @@ pub struct Hfsm {
   mut current : Int32
   history : Array[Int32]
 }
-pub fn Hfsm::add_state(Self, String, parent? : Int32?) -> Int32
+pub fn Hfsm::add_state(Self, String, parent? : Int32) -> Int32
 pub fn Hfsm::add_transition(Self, Int32, String, Int32, guard_fn? : (@spec.Blackboard) -> Bool) -> Unit
 pub fn Hfsm::current_state(Self) -> Int32
 pub fn Hfsm::dispatch(Self, String, @spec.Blackboard) -> Bool
