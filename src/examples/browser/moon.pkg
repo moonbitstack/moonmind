@@ -1,0 +1,13 @@
+import {
+  "moonbitstack/moonmind",
+  "moonbitstack/moonmind/spec",
+  "moonbitstack/moonmind/bt",
+  "moonbitstack/moonmind/hfsm",
+  "moonbitstack/moonmind/utility",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
