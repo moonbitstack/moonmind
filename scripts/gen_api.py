@@ -59,10 +59,12 @@ PACKAGES = [
 
 FAVICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Ccircle cx='32' cy='32' r='29' fill='%23161412'/%3E"
-    "%3Cpath d='M14 21h11l7 14 7-14h11' fill='none' stroke='%23f1e8d4' stroke-width='5'/%3E"
-    "%3Cpath d='M32 35v6' stroke='%23ff4a17' stroke-width='5'/%3E"
-    "%3Ccircle cx='32' cy='46' r='5.5' fill='%23ff4a17'/%3E%3C/svg%3E"
+    "%3Ccircle cx='32' cy='32' r='31' fill='%23161412'/%3E"
+    "%3Cpath d='M34.6 7.54A24.6 24.6 0 0 1 54.48 41.98M51.88 46.48A24.6 24.6 0 0 1 12.12 46.48M9.52 41.98A24.6 24.6 0 0 1 29.4 7.54' fill='none' stroke='%23f1e8d4' stroke-width='4.8'/%3E"
+    "%3Cpath d='M43.87 25.79A13.4 13.4 0 1 1 38.21 20.13' fill='none' stroke='%23f1e8d4' stroke-width='3.6'/%3E"
+    "%3Cpath d='M37.6 26.4L43.2 20.8' fill='none' stroke='%23f1e8d4' stroke-width='3.4' stroke-linecap='round'/%3E"
+    "%3Ccircle cx='46.8' cy='17.2' r='4.4' fill='%23f1e8d4'/%3E"
+    "%3Ccircle cx='32' cy='32' r='5.8' fill='%23ff4a17'/%3E%3C/svg%3E"
 )
 
 GITHUB_ICON = (
@@ -75,10 +77,11 @@ GITHUB_ICON = (
 
 BRAND_MARK = (
     '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">'
-    '<circle cx="32" cy="32" r="29" fill="currentColor"/>'
-    '<path d="M14 21h11l7 14 7-14h11" fill="none" stroke="var(--paper)" stroke-width="5"/>'
-    '<path d="M32 35v6" stroke="#ff4a17" stroke-width="5"/>'
-    '<circle cx="32" cy="46" r="5.5" fill="#ff4a17"/></svg>'
+    '<path d="M34.6 7.54A24.6 24.6 0 0 1 54.48 41.98M51.88 46.48A24.6 24.6 0 0 1 12.12 46.48M9.52 41.98A24.6 24.6 0 0 1 29.4 7.54" fill="none" stroke="currentColor" stroke-width="4.8"/>'
+    '<path d="M43.87 25.79A13.4 13.4 0 1 1 38.21 20.13" fill="none" stroke="currentColor" stroke-width="3.6"/>'
+    '<path d="M37.6 26.4L43.2 20.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>'
+    '<circle cx="46.8" cy="17.2" r="4.4" fill="currentColor"/>'
+    '<circle cx="32" cy="32" r="5.8" fill="var(--spot)"/></svg>'
 )
 
 TICKER = """<div class="ticker" aria-hidden="true">

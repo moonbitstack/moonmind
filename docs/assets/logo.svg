@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moonmind">
-  <circle cx="32" cy="32" r="29" fill="#161412"/>
-  <path d="M14 21h11l7 14 7-14h11" fill="none" stroke="#f1e8d4" stroke-width="5"/>
-  <path d="M32 35v6" stroke="#ff4a17" stroke-width="5"/>
-  <circle cx="32" cy="46" r="5.5" fill="#ff4a17"/>
+  <circle cx="32" cy="32" r="31" fill="#161412"/>
+  <path d="M34.6 7.54A24.6 24.6 0 0 1 54.48 41.98M51.88 46.48A24.6 24.6 0 0 1 12.12 46.48M9.52 41.98A24.6 24.6 0 0 1 29.4 7.54" fill="none" stroke="#f1e8d4" stroke-width="4.8"/>
+  <path d="M43.87 25.79A13.4 13.4 0 1 1 38.21 20.13" fill="none" stroke="#f1e8d4" stroke-width="3.6"/>
+  <path d="M37.6 26.4L43.2 20.8" fill="none" stroke="#f1e8d4" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="46.8" cy="17.2" r="4.4" fill="#f1e8d4"/>
+  <circle cx="32" cy="32" r="5.8" fill="#ff4a17"/>
 </svg>
