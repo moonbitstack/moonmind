@@ -1,4 +1,9 @@
 ///|
+/// One state of a hierarchical state machine.
+///
+/// A state with `parent = Some(p)` inherits transitions declared on `p`: when
+/// an event matches nothing on the active state, dispatch walks up the parent
+/// chain until a guarded transition fires.
 #derive(Eq, Debug)
 pub struct StateDef {
   id : Int32
@@ -7,6 +12,7 @@ pub struct StateDef {
 }
 
 ///|
+/// A named, optionally guarded transition between two states.
 pub struct Transition {
   from : Int32
   event : String
@@ -15,6 +21,11 @@ pub struct Transition {
 }
 
 ///|
+/// Hierarchical finite state machine with an active state, a parent tree and
+/// a dispatch history.
+///
+/// The initial state defaults to id `0`, which is also the first state added
+/// by `add_state`.
 pub struct Hfsm {
   states : Array[StateDef]
   transitions : Array[Transition]
@@ -23,11 +34,16 @@ pub struct Hfsm {
 }
 
 ///|
+/// Creates a state machine whose active state is `initial`.
 pub fn Hfsm::new(initial~ : Int32 = 0) -> Hfsm {
   { states: [], transitions: [], current: initial, history: [initial], }
 }
 
 ///|
+/// Adds a state named `name` and returns its numeric id.
+///
+/// Pass `parent=Some(id)` to make the state inherit transitions from another
+/// state. The first state added gets id `0`.
 pub fn Hfsm::add_state(self : Hfsm, name : String, parent? : Int32) -> Int32 {
   let id = self.states.length()
   self.states.push({ id, name, parent, })
@@ -35,6 +51,10 @@ pub fn Hfsm::add_state(self : Hfsm, name : String, parent? : Int32) -> Int32 {
 }
 
 ///|
+/// Declares a transition from state id `from` to state id `to` on `event`.
+///
+/// The optional `guard_fn` predicate receives the blackboard and must return
+/// `true` for the transition to fire; it defaults to always allowing the move.
 pub fn Hfsm::add_transition(
   self : Hfsm,
   from : Int32,
@@ -46,11 +66,16 @@ pub fn Hfsm::add_transition(
 }
 
 ///|
+/// Returns the id of the currently active state.
 pub fn Hfsm::current_state(self : Hfsm) -> Int32 {
   self.current
 }
 
 ///|
+/// Dispatches `event` from the active state, bubbling up its parent chain.
+///
+/// Returns `true` and updates the active state when a guarded transition fires;
+/// returns `false` and leaves the machine unchanged otherwise.
 pub fn Hfsm::dispatch(
   self : Hfsm,
   event : String,

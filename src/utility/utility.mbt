@@ -1,13 +1,19 @@
 ///|
+/// Response curve mapping a normalised consideration input to `[0.0, 1.0]`.
 #derive(Eq, Debug)
 pub(all) enum CurveKind {
+  /// Identity curve `y = x`.
   Linear
+  /// Ease-in curve `y = x²`.
   Quadratic
+  /// Logistic S-curve centred at `0.5`; the payload is the steepness.
   Logistic(Double)
+  /// Inverted curve `y = 1 - x`, useful for cost or fatigue inputs.
   Inverse
 }
 
 ///|
+/// Applies a response curve to `x` after clamping it to `[0.0, 1.0]`.
 pub fn eval_curve(kind : CurveKind, x : Double) -> Double {
   let c = if x < 0.0 { 0.0 } else if x > 1.0 { 1.0 } else { x }
   match kind {
@@ -19,6 +25,11 @@ pub fn eval_curve(kind : CurveKind, x : Double) -> Double {
 }
 
 ///|
+/// One weighted input to a utility action.
+///
+/// `input_fn` reads a raw value from the blackboard; the response curve is
+/// applied first and the weight becomes the exponent in the weighted power
+/// mean computed by `UtilityAction::score`.
 pub(all) struct Consideration {
   name : String
   weight : Double
@@ -27,12 +38,18 @@ pub(all) struct Consideration {
 }
 
 ///|
+/// A candidate action scored by its list of considerations.
 pub(all) struct UtilityAction {
   name : String
   considerations : Array[Consideration]
 }
 
 ///|
+/// Scores the action with a weighted power mean of its considerations.
+///
+/// Each consideration contributes `v(x)^w` and the product is raised to
+/// `1 / sum(w)`. Non-positive weights fall back to `1.0`. An action without
+/// considerations scores `0.0`.
 pub fn UtilityAction::score(
   self : UtilityAction,
   bb : @spec.Blackboard,
@@ -56,16 +73,20 @@ pub fn UtilityAction::score(
 }
 
 ///|
+/// Picks the highest-scoring action from a list of candidates.
 pub struct UtilitySelector {
   actions : Array[UtilityAction]
 }
 
 ///|
+/// Creates a selector over `actions`; the first action wins ties.
 pub fn UtilitySelector::new(actions : Array[UtilityAction]) -> UtilitySelector {
   { actions, }
 }
 
 ///|
+/// Returns `(action_name, score)` for the highest-scoring action, or `None`
+/// when the selector has no actions.
 pub fn UtilitySelector::select(
   self : UtilitySelector,
   bb : @spec.Blackboard,
@@ -82,6 +103,8 @@ pub fn UtilitySelector::select(
 }
 
 ///|
+/// One-frame polling slot for decisions computed outside the tick loop, such
+/// as a slow language-model or planning call.
 pub struct AsyncDecisionSlot {
   mut pending : Bool
   mut prompt : String
@@ -89,11 +112,13 @@ pub struct AsyncDecisionSlot {
 }
 
 ///|
+/// Creates an idle slot with no pending request.
 pub fn AsyncDecisionSlot::new() -> AsyncDecisionSlot {
   { pending: false, prompt: "", result: None, }
 }
 
 ///|
+/// Marks the slot busy with a new `prompt`, clearing any earlier result.
 pub fn AsyncDecisionSlot::request(
   self : AsyncDecisionSlot,
   prompt : String,
@@ -104,6 +129,7 @@ pub fn AsyncDecisionSlot::request(
 }
 
 ///|
+/// Stores the answer to the pending request and marks the slot idle.
 pub fn AsyncDecisionSlot::resolve(
   self : AsyncDecisionSlot,
   decision : String,
@@ -113,6 +139,8 @@ pub fn AsyncDecisionSlot::resolve(
 }
 
 ///|
+/// Polls the slot without blocking: `Running` while a request is pending,
+/// `Success` when a result is ready, `Failure` when it is idle with no result.
 pub fn AsyncDecisionSlot::poll(self : AsyncDecisionSlot) -> @spec.Status {
   if self.pending {
     @spec.Status::Running
