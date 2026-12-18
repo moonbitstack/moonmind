@@ -24,7 +24,7 @@
   content: "DIAL IN";
   position: absolute;
   right: -12px;
-  bottom: 44px;
+  bottom: 92px;
   font-family: "Anton", sans-serif;
   font-size: 86px;
   line-height: 1;
@@ -129,6 +129,7 @@
   opacity: .76;
   position: relative;
   z-index: 1;
+  margin-top: auto;
 }
 
 .proof {
@@ -157,15 +158,15 @@
   gap: 10px;
   flex-wrap: wrap;
   font-family: "Space Mono", monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: .11em;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--p-dim);
 }
 .proof-top b { color: var(--p-ink); }
 .proof-top em { font-style: normal; color: var(--p-orange); }
-.verdict-row { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 18px; align-items: center; }
+.verdict-row { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 18px; align-items: center; }
 .verdict {
   border: 2px solid var(--p-ink);
   background:
@@ -176,7 +177,7 @@
   position: relative;
   box-shadow: 5px 5px 0 var(--p-orange);
 }
-.verdict .cap { font-family: "Space Mono", monospace; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--p-dim); }
+.verdict .cap { font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--p-dim); }
 .verdict .word {
   font-family: "Anton", sans-serif;
   font-weight: 400;
@@ -191,7 +192,7 @@
 }
 .verdict .sub {
   font-family: "Space Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -228,19 +229,19 @@
 .ticket .tk-top {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
   border-bottom: 1.5px solid #161412;
   padding-bottom: 5px;
 }
-.ticket .tk-score { font-family: "Anton", sans-serif; font-size: 46px; line-height: .88; margin-top: 5px; letter-spacing: .01em; }
-.ticket .tk-sub { font-size: 7.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 6px; }
+.ticket .tk-score { font-family: "Anton", sans-serif; font-size: 48px; line-height: .88; margin-top: 5px; letter-spacing: .01em; }
+.ticket .tk-sub { font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
 .ticket dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 0; }
 .ticket dl div:last-child { grid-column: 1 / -1; border-top: 1px dashed #161412; padding-top: 4px; }
-.ticket dt { font-size: 7px; font-weight: 700; letter-spacing: .1em; opacity: .7; }
-.ticket dd { margin: 0; font-size: 10px; font-weight: 700; text-transform: uppercase; overflow-wrap: anywhere; }
+.ticket dt { font-size: 8px; font-weight: 700; letter-spacing: .1em; opacity: .7; }
+.ticket dd { margin: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; overflow-wrap: anywhere; }
 
 .proof-route {
   display: flex;
@@ -254,7 +255,7 @@
 .proof-route .lane-t { margin: 0; }
 .proof-route code {
   font-family: "Space Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--p-ink);
   overflow-wrap: anywhere;
@@ -265,7 +266,7 @@
 .lane { border: 1.5px solid var(--p-rule); background: var(--p-bg2); padding: 12px 13px 11px; min-width: 0; }
 .lane-t {
   font-family: "Space Mono", monospace;
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -282,7 +283,7 @@
   align-items: center;
   gap: 9px;
   font-family: "Space Mono", monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--p-dim);
   padding: 3px 0;
@@ -291,7 +292,7 @@
 .bt-node:last-child { border-bottom: 0; }
 .bt-node .dot { width: 7px; height: 7px; flex: 0 0 auto; border: 1.5px solid var(--p-dim); transform: rotate(45deg); }
 .bt-node .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bt-node .res { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.bt-node .res { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .bt-node.ok { color: var(--p-ink); }
 .bt-node.ok .dot { background: var(--p-orange); border-color: var(--p-orange); }
 .bt-node.ok .res { color: var(--p-yellow); }
@@ -307,7 +308,7 @@
   font-family: "Anton", sans-serif;
   text-transform: uppercase;
   letter-spacing: .04em;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--p-dim);
   display: flex;
   flex-direction: column;
@@ -315,12 +316,12 @@
   min-width: 0;
   transition: background .18s, color .18s;
 }
-.state-cell span { font-family: "Space Mono", monospace; font-size: 7.5px; letter-spacing: .1em; opacity: .8; }
+.state-cell span { font-family: "Space Mono", monospace; font-size: 8.5px; letter-spacing: .1em; opacity: .8; }
 .state-cell.on { background: var(--p-orange); color: #161412; }
 .state-cell.on span { color: #161412; opacity: .85; }
 .state-line {
   font-family: "Space Mono", monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--p-dim);
   margin-top: 8px;
@@ -333,16 +334,16 @@
 .u-rows { display: flex; flex-direction: column; gap: 8px; }
 .u-row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 46px;
+  grid-template-columns: 68px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 9px;
   font-family: "Space Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--p-dim);
 }
 .u-row .track {
-  height: 10px;
+  height: 11px;
   border: 1.5px solid var(--p-rule);
   background: repeating-linear-gradient(90deg, transparent 0 2px, rgba(244, 235, 213, .10) 2px 3px);
   position: relative;
@@ -367,7 +368,7 @@
   gap: 14px;
   flex-wrap: wrap;
   font-family: "Space Mono", monospace;
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 700;
   color: var(--p-dim);
   letter-spacing: .08em;
@@ -378,7 +379,7 @@
 .mini-legend i { width: 7px; height: 7px; display: inline-block; }
 
 /* ============ decision terrain ============ */
-.atlas { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, .78fr); gap: 24px; align-items: start; }
+.atlas { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, .78fr); gap: 26px; align-items: start; }
 .map-card {
   position: relative;
   border: 2.5px solid var(--ink);
@@ -408,9 +409,9 @@
   padding: 2px 4px 10px;
   border-bottom: 2px solid var(--ink);
   font-family: "Space Mono", monospace;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: .11em;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-2);
   flex-wrap: wrap;
@@ -427,7 +428,7 @@
   flex-wrap: wrap;
   padding: 10px 3px 2px;
   font-family: "Space Mono", monospace;
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -446,7 +447,7 @@
   position: relative;
   border: 2.5px solid var(--ink);
   background: var(--paper);
-  padding: 24px 18px 16px;
+  padding: 26px 20px 18px;
   box-shadow: 9px 9px 0 var(--blue);
   min-width: 0;
   transform: rotate(.5deg);
@@ -462,7 +463,7 @@
   transform: rotate(3deg);
   border: 1px solid rgba(0, 0, 0, .16);
 }
-.reading .cap { font-family: "Space Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.reading .cap { font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); }
 .reading h3 {
   font-family: "Anton", sans-serif;
   font-weight: 400;
@@ -474,22 +475,22 @@
   margin: 6px 0 8px;
 }
 .reading .score-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
-.reading .score-line .k { font-family: "Space Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.reading .score-line .k { font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
 .reading .score-line .v { font-family: "Anton", sans-serif; font-size: 32px; line-height: 1; letter-spacing: .01em; }
-.score-rows { padding: 12px 0 4px; display: flex; flex-direction: column; gap: 9px; }
+.score-rows { padding: 13px 0 5px; display: flex; flex-direction: column; gap: 10px; }
 .srow {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) 48px;
+  grid-template-columns: 62px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 9px;
   font-family: "Space Mono", monospace;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.srow .track { height: 10px; background: var(--paper-2); border: 1.5px solid var(--ink); position: relative; }
+.srow .track { height: 11px; background: var(--paper-2); border: 1.5px solid var(--ink); position: relative; }
 .srow .fill {
   position: absolute;
   left: 0;
@@ -509,7 +510,7 @@
   justify-content: space-between;
   align-items: baseline;
   font-family: "Space Mono", monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -555,9 +556,9 @@
 .presets button {
   border: 2px solid var(--ink);
   background: var(--paper);
-  padding: 5px 8px;
+  padding: 6px 9px;
   font-family: "Space Mono", monospace;
-  font-size: 8.5px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -570,8 +571,8 @@
 .presets button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 .presets button.on { background: var(--yellow); color: #161412; }
 .records { margin-top: 14px; border-top: 2px solid var(--ink); padding-top: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.record .k { font-family: "Space Mono", monospace; font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
-.record .v { font-family: "Space Mono", monospace; font-size: 9.5px; font-weight: 700; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.record .k { font-family: "Space Mono", monospace; font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.record .v { font-family: "Space Mono", monospace; font-size: 10.5px; font-weight: 700; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
 .record .v em { font-style: normal; color: var(--spot); }
 .record .v .dim { color: var(--ink-3); }
 .advance {
@@ -596,6 +597,9 @@
 }
 .advance:hover { background: var(--spot); color: #161412; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .advance:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.reading-note { margin-top: 14px; padding-top: 11px; border-top: 1.5px dashed color-mix(in srgb, var(--ink) 45%, transparent); }
+.reading-note .cap { display: block; margin-bottom: 5px; }
+.reading-note p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 
 /* ============ paper code card + press output ============ */
 .xerox {

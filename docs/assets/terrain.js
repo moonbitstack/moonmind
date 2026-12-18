@@ -64,6 +64,10 @@ function terrainMarkup() {
         '<div class="record"><div class="k" data-i18n="t_distance_y">Distance y</div><div class="v"><em data-t="ty">0.55</em></div></div>' +
       "</div>" +
       '<button class="advance" data-act="advance" type="button" data-i18n="t_advance">Advance one frame · trace path</button>' +
+      '<div class="reading-note">' +
+        '<span class="cap" data-i18n="t_how_k">How to read it</span>' +
+        '<p data-i18n="t_how">Threat runs along x and distance along y; tinted fills mark the action that wins. Click or drag the map to move the probe — the engine rescores every point.</p>' +
+      "</div>" +
     "</aside>"
   );
 }

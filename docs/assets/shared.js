@@ -78,9 +78,11 @@ const LANGS = {
     m_strike: "Strike",
     m_retreat: "Retreat",
     t_sec_note: "Click the map. Every point answers with the action utility scoring would take.",
-    t_plate: "Plate 01 — utility envelope / action terrain",
+    t_plate: "utility envelope / action terrain",
     t_reading: "Reading · plotted position",
     t_score_label: "Utility score · weighted power mean",
+    t_how_k: "How to read it",
+    t_how: "Threat runs along x and distance along y; tinted fills mark the action that wins. Click or drag the map to move the probe — the engine rescores every point.",
     t_health_param: "Health · terrain parameter",
     t_threat_x: "Threat x",
     t_distance_y: "Distance y",
@@ -182,9 +184,11 @@ const LANGS = {
     m_strike: "出击",
     m_retreat: "撤退",
     t_sec_note: "点击地图，每个落点都会给出效用评分将采取的动作。",
-    t_plate: "图版 01 — 效用包络 / 动作地形",
+    t_plate: "效用包络 / 动作地形",
     t_reading: "读数 · 标定位置",
     t_score_label: "效用分 · 加权幂平均",
+    t_how_k: "怎么读图",
+    t_how: "横轴是威胁度，纵轴是距离；着色区域表示胜出的动作。点击或拖动地图移动探针，每个落点的分数都由引擎重算。",
     t_health_param: "生命值 · 地形参数",
     t_threat_x: "威胁度 x",
     t_distance_y: "距离 y",
@@ -293,8 +297,8 @@ export function applyLang() {
     btn.textContent = t("lang_toggle");
     btn.setAttribute("aria-label", t("lang_aria"));
   }
-  applyingLang = false;
   window.dispatchEvent(new CustomEvent("mm:lang"));
+  applyingLang = false;
 }
 
 export function setLang(lang) {

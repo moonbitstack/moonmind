@@ -1,7 +1,7 @@
 /* Site entry: boots shared behaviour, loads the compiled MoonBit engine and
    mounts the interactive widgets for the current page. */
 
-import { initShared, loadEngine, engineErrorMarkup } from "./shared.js";
+import { initShared, applyLang, loadEngine, engineErrorMarkup } from "./shared.js";
 import { mountMachine } from "./machine.js";
 import { mountTerrain } from "./terrain.js";
 import { initLab } from "./lab.js";
@@ -46,4 +46,7 @@ loadEngine().then((engine) => {
   if (document.body.dataset.page === "playground") {
     initLab(engine, firstMachine);
   }
+
+  // Widgets are mounted after the first language pass; translate them too.
+  applyLang();
 });

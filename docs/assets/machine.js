@@ -56,7 +56,7 @@ function machineMarkup() {
       '<label class="dial"><span class="lab"><span data-i18n="m_threat">Threat</span><output data-out="threat">0.62</output></span>' +
         '<input type="range" data-in="threat" min="0" max="1" step="0.01" value="0.62" aria-label="Threat"></label>' +
       '<button class="press-btn" data-act="step" type="button" data-i18n="m_press">Print a frame</button>' +
-      '<p class="fine" data-i18n="m_fine"></p>' +
+      '<p class="fine" data-i18n="m_fine">Every dial feeds the shared blackboard; the frame is computed by the compiled MoonBit engine — behavior tree tick, HFSM dispatch and utility scoring.</p>' +
     "</div>" +
     '<div class="proof">' +
       '<div class="proof-top">' +

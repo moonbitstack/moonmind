@@ -87,13 +87,24 @@
   <section class="hero">
     <div class="kicker"><b>Issue 01</b> <span class="dot"></span> Per-frame decision AI in MoonBit <span class="k-right">moonbitstack / moonmind</span></div>
     <div class="title-zone">
-      <div class="sticker" aria-hidden="true"><b>16</b><span>MS BUDGET</span></div>
       <h1>
         <span class="ln">Think</span>
         <span class="ln">in <em>frames,</em></span>
         <span class="ln not">not in</span>
         <span class="ln">meetings.</span>
       </h1>
+      <aside class="title-side">
+        <div class="sticker" aria-hidden="true"><b>16</b><span>MS BUDGET</span></div>
+        <nav class="title-toc" aria-label="On this page">
+          <span class="toc-cap">Contents</span>
+          <ol>
+            <li><a href="#machine"><span>01</span>The machine</a></li>
+            <li><a href="#terrain"><span>02</span>The terrain</a></li>
+            <li><a href="#cuts"><span>03</span>Three cuts</a></li>
+            <li><a href="#flyer"><span>04</span>The flyer</a></li>
+          </ol>
+        </nav>
+      </aside>
     </div>
     <div class="hero-body">
       <div class="hero-copy">
@@ -112,7 +123,10 @@
       </div>
       <div class="collage">
         <figure class="poster" style="margin:0">
-          <div class="poster-head"><span>Poster no. 01 — <em>the decision fork</em></span><span>Spot ink / 2 plates</span></div>
+          <div class="poster-head">
+            <div class="ph-row"><span>Poster no. 01 — <em>the decision fork</em></span><span>Spot ink / 2 plates</span></div>
+            <div class="ph-row ph-sub"><b>BT × HFSM × UTL</b><span>resolve → score → act · frame 0001 ✓</span></div>
+          </div>
           <div class="poster-art">
             <svg viewBox="0 0 560 336" role="img" aria-label="Screen-print illustration of a decision fork branching into three outcomes">
               <defs>
@@ -150,7 +164,6 @@
               </g>
             </svg>
           </div>
-          <figcaption class="poster-foot"><span><b>BT × HFSM × UTL</b></span><span class="mid">resolve → score → act</span><span>frame 0001 ✓</span></figcaption>
         </figure>
 
         <div class="recorder" aria-label="Illustration of a per-frame decision trace">
@@ -330,6 +343,7 @@
       <span class="note">A complete tick, cut down to the size of a receipt.</span>
     </div>
     <div class="flyer">
+      <div class="flyer-left">
       <div class="xerox">
         <div class="xr-head"><span>Xerox no. 07 — <b>guard_tree.mbt</b></span><span>photocopy on rag</span><button class="copy-btn" type="button" data-copy="auto" data-i18n="copy">Copy</button></div>
 <pre data-lang="mbt"><code><span class="k">let</span> xml = <span class="s">"&lt;root&gt;&lt;BehaviorTree ID=\"Guard\"&gt;&lt;Action ID=\"watch\"/&gt;&lt;/BehaviorTree&gt;&lt;/root&gt;"</span>
@@ -338,6 +352,16 @@
 reg.<span class="fn">register_action</span>(<span class="s">"watch"</span>, fn(_, _) { <span class="fn">@spec.Status::Success</span> })
 <span class="k">let</span> bb = <span class="fn">@moonmind.blackboard</span>()
 <span class="fn">assert_eq</span>(tree.<span class="fn">tick</span>(<span class="t">0.016</span>, bb, reg), <span class="fn">@spec.Status::Success</span>) <span class="c">// ✓</span></code></pre>
+        <div class="xr-result">
+          <span class="lbl">assert_eq</span>
+          <b>Success ✓</b>
+          <span>1 action leaf · 1 frame</span>
+        </div>
+      </div>
+      <div class="flyer-note">
+        <b>What just happened</b>
+        <p><code>parse_bt_xml</code> builds an Arena-backed tree; <code>tick</code> runs the root Selector, reaches the registered <code>watch</code> leaf and returns <code>Success</code> for frame 0001.</p>
+      </div>
       </div>
       <aside class="quote-card">
         <span class="pin" aria-hidden="true"></span>
