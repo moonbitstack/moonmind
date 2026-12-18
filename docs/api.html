@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonmind — API reference</title>
+<meta name="description" content="Complete generated API reference for moonmind: the Brain contract, behavior trees, hierarchical state machines, utility scoring and proof laws.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23161412'/%3E%3Cpath d='M14 21h11l7 14 7-14h11' fill='none' stroke='%23f1e8d4' stroke-width='5'/%3E%3Cpath d='M32 35v6' stroke='%23ff4a17' stroke-width='5'/%3E%3Ccircle cx='32' cy='46' r='5.5' fill='%23ff4a17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body data-page="api">
+<a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Decide every frame</span><span>16 ms budget</span><span>Behavior trees · HFSM · Utility AI</span><span>One open Brain trait</span><span>4 targets · 0 network deps</span>
+    <span>Decide every frame</span><span>16 ms budget</span><span>Behavior trees · HFSM · Utility AI</span><span>One open Brain trait</span><span>4 targets · 0 network deps</span>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="sheet mast-in">
+    <a class="brand" href="index.html" aria-label="moonmind home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="currentColor"/><path d="M14 21h11l7 14 7-14h11" fill="none" stroke="var(--paper)" stroke-width="5"/><path d="M32 35v6" stroke="#ff4a17" stroke-width="5"/><circle cx="32" cy="46" r="5.5" fill="#ff4a17"/></svg>
+      <span class="word">moon<i>mind</i></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-i18n="nav_home">Home</a>
+      <a href="guide.html" data-i18n="nav_guide">Guide</a>
+      <a href="api.html" aria-current="page" data-i18n="nav_api">API</a>
+      <a href="playground.html" data-i18n="nav_playground">Playground</a>
+      <a class="gh" href="https://github.com/moonbitstack/moonmind" aria-label="GitHub repository" data-i18n-aria="nav_github"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    </nav>
+    <div class="tools">
+      <details class="toolbox">
+        <summary class="chip" aria-label="Display settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+          <span class="lbl" data-i18n="tools">Display</span>
+        </summary>
+        <div class="tool-panel">
+          <label><span data-i18n="theme_label">Sheet mode</span>
+            <select id="theme-select" aria-label="Sheet mode">
+              <option value="system" data-i18n="theme_system">Follow system</option>
+              <option value="light" data-i18n="theme_light">Paper (light)</option>
+              <option value="dark" data-i18n="theme_dark">Ink (dark)</option>
+              <option value="scheduled" data-i18n="theme_scheduled">Scheduled 07:00–19:00</option>
+            </select>
+          </label>
+          <label><span data-i18n="tz_label">IANA time zone</span>
+            <input id="tz-input" type="text" list="tz-list" autocomplete="off" spellcheck="false" data-i18n-placeholder="tz_placeholder" placeholder="e.g. Asia/Shanghai">
+          </label>
+          <datalist id="tz-list">
+            <option value="UTC"></option>
+            <option value="Asia/Shanghai"></option>
+            <option value="Asia/Tokyo"></option>
+            <option value="Asia/Singapore"></option>
+            <option value="Europe/London"></option>
+            <option value="Europe/Berlin"></option>
+            <option value="America/New_York"></option>
+            <option value="America/Los_Angeles"></option>
+            <option value="Australia/Sydney"></option>
+          </datalist>
+          <p class="note" data-i18n="theme_note">First visit follows the system. A manual choice lasts the session; scheduled uses paper 07:00–19:00 in your zone and ink at night.</p>
+          <p class="note" id="theme-state"></p>
+        </div>
+      </details>
+      <button class="chip" id="lang-toggle" type="button" aria-label="Switch interface language">ZH</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="sheet">
+  <section class="page-hero">
+    <div class="kicker"><b>Index 04</b> <span class="dot"></span> API reference <span class="k-right">moonbitstack / moonmind</span></div>
+    <h1>Every public <em>name</em>,<br>indexed.</h1>
+    <p class="lede">Generated from each package's compiler-exported <b>.mbti</b> interface and source doc comments. The page lists <b>73 public entries</b> across six packages; signatures are copied from the interface, so the index cannot drift from the shipped API.</p>
+    <div class="meta-row"><span>Generated by scripts/gen_api.py</span><span>Deterministic output</span><span class="hot">73 entries · 6 packages</span></div>
+  </section>
+
+  <div class="api-layout">
+    <nav class="api-rail" aria-label="Packages">
+      <h2>Packages</h2>
+      <a href="#pkg-moonmind"><b>moonmind</b><span>3</span></a>
+      <a href="#pkg-spec"><b>spec</b><span>17</span></a>
+      <a href="#pkg-bt"><b>bt</b><span>23</span></a>
+      <a href="#pkg-hfsm"><b>hfsm</b><span>8</span></a>
+      <a href="#pkg-utility"><b>utility</b><span>17</span></a>
+      <a href="#pkg-laws"><b>laws</b><span>5</span></a>
+      <p class="rail-note">Entries follow the interface file order. Variants and trait methods are listed under their types. The Docs workflow regenerates this page and fails when the diff is non-empty.</p>
+    </nav>
+    <div class="api-main">
+    <section class="api-pkg" id="pkg-moonmind">
+      <div class="api-pkg-head">
+        <h2>moonmind</h2>
+        <span class="path">moonbitstack/moonmind</span>
+        <span class="alias">3 entries</span>
+      </div>
+      <p class="api-pkg-blurb">Convenience entry points that forward to the behavior tree, state machine and utility packages.</p>
+      <article class="api-item" data-api-key="moonmind:blackboard">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">blackboard</span>
+          <code>pub fn blackboard() -&gt; @spec.Blackboard</code>
+        </div>
+        <div class="api-desc"><p>Creates an empty shared blackboard.</p></div>
+      </article>
+      <article class="api-item" data-api-key="moonmind:hfsm">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">hfsm</span>
+          <code>pub fn hfsm(initial? : Int32) -&gt; @hfsm.Hfsm</code>
+        </div>
+        <div class="api-desc"><p>Creates a hierarchical state machine whose initial state id is <code>initial</code>. Convenience wrapper around <code>@hfsm.Hfsm::new</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="moonmind:parse_bt_xml">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">parse_bt_xml</span>
+          <code>pub fn parse_bt_xml(String) -&gt; @bt.BehaviorTree raise @bt.BtError</code>
+        </div>
+        <div class="api-desc"><p>Loads the first <code>&lt;BehaviorTree&gt;</code> element from <code>xml_src</code>. Convenience wrapper around <code>@bt.parse_bt_xml</code>.</p></div>
+      </article>
+    </section>
+    <section class="api-pkg" id="pkg-spec">
+      <div class="api-pkg-head">
+        <h2>spec</h2>
+        <span class="path">moonbitstack/moonmind/spec</span>
+        <span class="alias">17 entries</span>
+      </div>
+      <p class="api-pkg-blurb">The open Brain contract, Status, Blackboard values and accessors shared by every faculty.</p>
+      <article class="api-item" data-api-key="spec:BbValue">
+        <div class="api-sig">
+          <span class="api-kind k-type">enum</span>
+          <span class="api-name">BbValue</span>
+          <code>pub(all) enum BbValue</code>
+        </div>
+        <div class="api-desc"><p>Value stored under a blackboard key.</p></div>
+        <ul class="api-variants"><li data-api-key="spec:BbValue::Bool"><code>Bool(Bool)</code><span>Boolean perception such as a spotted-enemy flag.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="spec:BbValue::Int"><code>Int(Int32)</code><span>Signed 32-bit integer such as an ammo count or target id.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="spec:BbValue::Float"><code>Float(Double)</code><span>Normalised floating-point perception in <code>[0.0, 1.0]</code>.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="spec:BbValue::Str"><code>Str(String)</code><span>Short text label such as a named target.</span></li></ul>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">Blackboard</span>
+          <code>pub struct Blackboard</code>
+        </div>
+        <div class="api-desc"><p>Shared key-value perception board read by conditions, actions and considerations during a tick.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard::get">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Blackboard::get</span>
+          <code>pub fn Blackboard::get(Self, String) -&gt; BbValue?</code>
+        </div>
+        <div class="api-desc"><p>Reads the raw value under <code>key</code>, or <code>None</code> when unset.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard::get_bool">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Blackboard::get_bool</span>
+          <code>pub fn Blackboard::get_bool(Self, String) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>Reads <code>key</code> as a boolean; unset or non-boolean values read as <code>false</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard::get_float">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Blackboard::get_float</span>
+          <code>pub fn Blackboard::get_float(Self, String, default? : Double) -&gt; Double</code>
+        </div>
+        <div class="api-desc"><p>Reads <code>key</code> as a float; returns <code>default</code> when it is unset or not a float.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Blackboard::new</span>
+          <code>pub fn Blackboard::new() -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Creates an empty blackboard.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Blackboard::set">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Blackboard::set</span>
+          <code>pub fn Blackboard::set(Self, String, BbValue) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Writes <code>val</code> under <code>key</code>, replacing any previous value.</p></div>
+      </article>
+      <article class="api-item" data-api-key="spec:Status">
+        <div class="api-sig">
+          <span class="api-kind k-type">enum</span>
+          <span class="api-name">Status</span>
+          <code>pub(all) enum Status</code>
+        </div>
+        <div class="api-desc"><p>Outcome of one decision tick. <code>Running</code> asks the caller to keep ticking the same brain on the next frame; <code>Success</code> and <code>Failure</code> report a resolved branch of the current frame.</p></div>
+        <ul class="api-variants"><li data-api-key="spec:Status::Running"><code>Running</code><span>Still in progress; tick again next frame.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="spec:Status::Success"><code>Success</code><span>Resolved with success this frame.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="spec:Status::Failure"><code>Failure</code><span>Resolved with failure this frame.</span></li></ul>
+      </article>
+      <article class="api-item" data-api-key="spec:Brain">
+        <div class="api-sig">
+          <span class="api-kind k-trait">trait</span>
+          <span class="api-name">Brain</span>
+          <code>pub(open) trait Brain</code>
+        </div>
+        <div class="api-desc"><p>Anything that can decide once per frame. Implement this open trait to plug a behavior tree, state machine, utility selector or external planner into the same tick loop.</p></div>
+        <div class="api-sub" data-api-key="spec:Brain::tick">
+          <div class="api-sig">
+            <span class="api-kind k-method">trait</span>
+            <span class="api-name">tick</span>
+            <code>fn tick(Self, Double, Blackboard) -&gt; Status</code>
+          </div>
+          <div class="api-desc"><p>Advances the brain by <code>dt</code> seconds using the shared blackboard and returns this frame's status.</p></div>
+        </div>
+      </article>
+    </section>
+    <section class="api-pkg" id="pkg-bt">
+      <div class="api-pkg-head">
+        <h2>bt</h2>
+        <span class="path">moonbitstack/moonmind/bt</span>
+        <span class="alias">23 entries</span>
+      </div>
+      <p class="api-pkg-blurb">Arena-backed behavior trees with XML loading, an action registry and the BtBrain adapter.</p>
+      <article class="api-item" data-api-key="bt:parse_bt_xml">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">parse_bt_xml</span>
+          <code>pub fn parse_bt_xml(String) -&gt; BehaviorTree raise BtError</code>
+        </div>
+        <div class="api-desc"><p>Loads the first <code>&lt;BehaviorTree&gt;</code> element found anywhere in <code>xml_src</code>. Supports <code>Sequence</code>, <code>Selector</code> (alias <code>Fallback</code>), <code>Inverter</code>, <code>Condition</code> and <code>Action</code> elements. Leaves take their name from <code>ID</code>, then <code>name</code>, then a package default. Raises <code>XmlParseError</code> for malformed XML and <code>EmptyTree</code> when the document has no tree root.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BtError">
+        <div class="api-sig">
+          <span class="api-kind k-type">suberror</span>
+          <span class="api-name">BtError</span>
+          <code>pub(all) suberror BtError</code>
+        </div>
+        <div class="api-desc"><p>Error raised while loading an XML behavior tree.</p></div>
+        <ul class="api-variants"><li data-api-key="bt:BtError::XmlParseError"><code>XmlParseError(String)</code><span>The XML text could not be read as a behavior tree document.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtError::EmptyTree"><code>EmptyTree</code><span>The document contains no <code>&lt;BehaviorTree&gt;</code> element or no root child.</span></li></ul>
+      </article>
+      <article class="api-item" data-api-key="bt:ActionRegistry">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">ActionRegistry</span>
+          <code>pub struct ActionRegistry</code>
+        </div>
+        <div class="api-desc"><p>Maps leaf names to user-supplied conditions and actions.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:ActionRegistry::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">ActionRegistry::new</span>
+          <code>pub fn ActionRegistry::new() -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Creates an empty registry. Unknown leaves evaluate to <code>Failure</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:ActionRegistry::register_action">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">ActionRegistry::register_action</span>
+          <code>pub fn ActionRegistry::register_action(Self, String, (Double, @spec.Blackboard) -&gt; @spec.Status) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Registers a per-tick action under <code>name</code>. The handler receives the frame delta and the blackboard and returns the leaf status.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:ActionRegistry::register_condition">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">ActionRegistry::register_condition</span>
+          <code>pub fn ActionRegistry::register_condition(Self, String, (@spec.Blackboard) -&gt; Bool) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Registers a boolean condition under <code>name</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BehaviorTree">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">BehaviorTree</span>
+          <code>pub struct BehaviorTree</code>
+        </div>
+        <div class="api-desc"><p>An immutable behavior tree whose nodes live in a compact Arena pool.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BehaviorTree::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">BehaviorTree::new</span>
+          <code>pub fn BehaviorTree::new(@seq.Arena[BtNode], @seq.ArenaId[BtNode]) -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Builds a tree over an existing Arena and root node id. Most callers obtain a tree from <code>parse_bt_xml</code>; this constructor is for hand-built trees that assemble <code>BtNode</code> values directly in an Arena.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BehaviorTree::tick">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">BehaviorTree::tick</span>
+          <code>pub fn BehaviorTree::tick(Self, Double, @spec.Blackboard, ActionRegistry) -&gt; @spec.Status</code>
+        </div>
+        <div class="api-desc"><p>Evaluates the tree once for this frame and returns the root status.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BtBrain">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">BtBrain</span>
+          <code>pub struct BtBrain</code>
+        </div>
+        <div class="api-desc"><p>Ready-made <code>Brain</code> adapter that ticks a <code>BehaviorTree</code> with a registry.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BtBrain::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">BtBrain::new</span>
+          <code>pub fn BtBrain::new(BehaviorTree, ActionRegistry) -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Wraps a tree and its registry into a <code>Brain</code> value.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BtBrain::tick">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">BtBrain::tick</span>
+          <code>pub fn BtBrain::tick(Self, Double, @spec.Blackboard) -&gt; @spec.Status</code>
+        </div>
+        <div class="api-desc"><p>Ticks the wrapped tree; equivalent to <code>tree.tick(dt, bb, registry)</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:impl:@spec.Brain for BtBrain">
+        <div class="api-sig">
+          <span class="api-kind k-fn">impl</span>
+          <span class="api-name">@spec.Brain for BtBrain</span>
+          <code>pub impl @spec.Brain for BtBrain</code>
+        </div>
+        <div class="api-desc"><p>Implements the shared <code>Brain</code> contract by forwarding to <code>BtBrain::tick</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="bt:BtNode">
+        <div class="api-sig">
+          <span class="api-kind k-type">enum</span>
+          <span class="api-name">BtNode</span>
+          <code>pub(all) enum BtNode</code>
+        </div>
+        <div class="api-desc"><p>Node stored in a behavior tree's Arena pool. Composite nodes hold Arena ids of their children. Leaves refer to functions registered in an <code>ActionRegistry</code> by name.</p></div>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Sequence"><code>Sequence(Array[@seq.ArenaId[BtNode]])</code><span>Runs children left to right; fails on the first non-success.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Selector"><code>Selector(Array[@seq.ArenaId[BtNode]])</code><span>Runs children left to right; succeeds on the first non-failure.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Parallel"><code>Parallel(children~ : Array[@seq.ArenaId[BtNode]], success_threshold~ : Int32)</code><span>Ticks every child and resolves on the success or failure threshold.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Inverter"><code>Inverter(@seq.ArenaId[BtNode])</code><span>Swaps <code>Success</code> and <code>Failure</code>, passing <code>Running</code> through.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Repeat"><code>Repeat(child~ : @seq.ArenaId[BtNode], times~ : Int32)</code><span>Repeats its child <code>times</code> times, stopping early on <code>Running</code> or failure.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Condition"><code>Condition(String)</code><span>Leaf condition; reads the named predicate from the registry.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="bt:BtNode::Action"><code>Action(String)</code><span>Leaf action; invokes the named handler from the registry.</span></li></ul>
+      </article>
+    </section>
+    <section class="api-pkg" id="pkg-hfsm">
+      <div class="api-pkg-head">
+        <h2>hfsm</h2>
+        <span class="path">moonbitstack/moonmind/hfsm</span>
+        <span class="alias">8 entries</span>
+      </div>
+      <p class="api-pkg-blurb">Hierarchical state machines with parent bubbling, guarded transitions and dispatch history.</p>
+      <article class="api-item" data-api-key="hfsm:Hfsm">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">Hfsm</span>
+          <code>pub struct Hfsm</code>
+        </div>
+        <div class="api-desc"><p>Hierarchical finite state machine with an active state, a parent tree and a dispatch history. The initial state defaults to id <code>0</code>, which is also the first state added by <code>add_state</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Hfsm::add_state">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Hfsm::add_state</span>
+          <code>pub fn Hfsm::add_state(Self, String, parent? : Int32) -&gt; Int32</code>
+        </div>
+        <div class="api-desc"><p>Adds a state named <code>name</code> and returns its numeric id. Pass <code>parent=Some(id)</code> to make the state inherit transitions from another state. The first state added gets id <code>0</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Hfsm::add_transition">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Hfsm::add_transition</span>
+          <code>pub fn Hfsm::add_transition(Self, Int32, String, Int32, guard_fn? : (@spec.Blackboard) -&gt; Bool) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Declares a transition from state id <code>from</code> to state id <code>to</code> on <code>event</code>. The optional <code>guard_fn</code> predicate receives the blackboard and must return <code>true</code> for the transition to fire; it defaults to always allowing the move.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Hfsm::current_state">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Hfsm::current_state</span>
+          <code>pub fn Hfsm::current_state(Self) -&gt; Int32</code>
+        </div>
+        <div class="api-desc"><p>Returns the id of the currently active state.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Hfsm::dispatch">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Hfsm::dispatch</span>
+          <code>pub fn Hfsm::dispatch(Self, String, @spec.Blackboard) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>Dispatches <code>event</code> from the active state, bubbling up its parent chain. Returns <code>true</code> and updates the active state when a guarded transition fires; returns <code>false</code> and leaves the machine unchanged otherwise.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Hfsm::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">Hfsm::new</span>
+          <code>pub fn Hfsm::new(initial? : Int32) -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Creates a state machine whose active state is <code>initial</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:StateDef">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">StateDef</span>
+          <code>pub struct StateDef</code>
+        </div>
+        <div class="api-desc"><p>One state of a hierarchical state machine. A state with <code>parent = Some(p)</code> inherits transitions declared on <code>p</code>: when an event matches nothing on the active state, dispatch walks up the parent chain until a guarded transition fires.</p></div>
+      </article>
+      <article class="api-item" data-api-key="hfsm:Transition">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">Transition</span>
+          <code>pub struct Transition</code>
+        </div>
+        <div class="api-desc"><p>A named, optionally guarded transition between two states.</p></div>
+      </article>
+    </section>
+    <section class="api-pkg" id="pkg-utility">
+      <div class="api-pkg-head">
+        <h2>utility</h2>
+        <span class="path">moonbitstack/moonmind/utility</span>
+        <span class="alias">17 entries</span>
+      </div>
+      <p class="api-pkg-blurb">Utility scoring curves, considerations, selector and the non-blocking async decision slot.</p>
+      <article class="api-item" data-api-key="utility:eval_curve">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">eval_curve</span>
+          <code>pub fn eval_curve(CurveKind, Double) -&gt; Double</code>
+        </div>
+        <div class="api-desc"><p>Applies a response curve to <code>x</code> after clamping it to <code>[0.0, 1.0]</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:AsyncDecisionSlot">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">AsyncDecisionSlot</span>
+          <code>pub struct AsyncDecisionSlot</code>
+        </div>
+        <div class="api-desc"><p>One-frame polling slot for decisions computed outside the tick loop, such as a slow language-model or planning call.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:AsyncDecisionSlot::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">AsyncDecisionSlot::new</span>
+          <code>pub fn AsyncDecisionSlot::new() -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Creates an idle slot with no pending request.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:AsyncDecisionSlot::poll">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">AsyncDecisionSlot::poll</span>
+          <code>pub fn AsyncDecisionSlot::poll(Self) -&gt; @spec.Status</code>
+        </div>
+        <div class="api-desc"><p>Polls the slot without blocking: <code>Running</code> while a request is pending, <code>Success</code> when a result is ready, <code>Failure</code> when it is idle with no result.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:AsyncDecisionSlot::request">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">AsyncDecisionSlot::request</span>
+          <code>pub fn AsyncDecisionSlot::request(Self, String) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Marks the slot busy with a new <code>prompt</code>, clearing any earlier result.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:AsyncDecisionSlot::resolve">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">AsyncDecisionSlot::resolve</span>
+          <code>pub fn AsyncDecisionSlot::resolve(Self, String) -&gt; Unit</code>
+        </div>
+        <div class="api-desc"><p>Stores the answer to the pending request and marks the slot idle.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:Consideration">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">Consideration</span>
+          <code>pub(all) struct Consideration</code>
+        </div>
+        <div class="api-desc"><p>One weighted input to a utility action. <code>input_fn</code> reads a raw value from the blackboard; the response curve is applied first and the weight becomes the exponent in the weighted power mean computed by <code>UtilityAction::score</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:CurveKind">
+        <div class="api-sig">
+          <span class="api-kind k-type">enum</span>
+          <span class="api-name">CurveKind</span>
+          <code>pub(all) enum CurveKind</code>
+        </div>
+        <div class="api-desc"><p>Response curve mapping a normalised consideration input to <code>[0.0, 1.0]</code>.</p></div>
+        <ul class="api-variants"><li data-api-key="utility:CurveKind::Linear"><code>Linear</code><span>Identity curve <code>y = x</code>.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="utility:CurveKind::Quadratic"><code>Quadratic</code><span>Ease-in curve <code>y = x²</code>.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="utility:CurveKind::Logistic"><code>Logistic(Double)</code><span>Logistic S-curve centred at <code>0.5</code>; the payload is the steepness.</span></li></ul>
+        <ul class="api-variants"><li data-api-key="utility:CurveKind::Inverse"><code>Inverse</code><span>Inverted curve <code>y = 1 - x</code>, useful for cost or fatigue inputs.</span></li></ul>
+      </article>
+      <article class="api-item" data-api-key="utility:UtilityAction">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">UtilityAction</span>
+          <code>pub(all) struct UtilityAction</code>
+        </div>
+        <div class="api-desc"><p>A candidate action scored by its list of considerations.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:UtilityAction::score">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">UtilityAction::score</span>
+          <code>pub fn UtilityAction::score(Self, @spec.Blackboard) -&gt; Double</code>
+        </div>
+        <div class="api-desc"><p>Scores the action with a weighted power mean of its considerations. Each consideration contributes <code>v(x)^w</code> and the product is raised to <code>1 / sum(w)</code>. Non-positive weights fall back to <code>1.0</code>. An action without considerations scores <code>0.0</code>.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:UtilitySelector">
+        <div class="api-sig">
+          <span class="api-kind k-type">struct</span>
+          <span class="api-name">UtilitySelector</span>
+          <code>pub struct UtilitySelector</code>
+        </div>
+        <div class="api-desc"><p>Picks the highest-scoring action from a list of candidates.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:UtilitySelector::new">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">UtilitySelector::new</span>
+          <code>pub fn UtilitySelector::new(Array[UtilityAction]) -&gt; Self</code>
+        </div>
+        <div class="api-desc"><p>Creates a selector over <code>actions</code>; the first action wins ties.</p></div>
+      </article>
+      <article class="api-item" data-api-key="utility:UtilitySelector::select">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">UtilitySelector::select</span>
+          <code>pub fn UtilitySelector::select(Self, @spec.Blackboard) -&gt; (String, Double)?</code>
+        </div>
+        <div class="api-desc"><p>Returns <code>(action_name, score)</code> for the highest-scoring action, or <code>None</code> when the selector has no actions.</p></div>
+      </article>
+    </section>
+    <section class="api-pkg" id="pkg-laws">
+      <div class="api-pkg-head">
+        <h2>laws</h2>
+        <span class="path">moonbitstack/moonmind/laws</span>
+        <span class="alias">5 entries</span>
+      </div>
+      <p class="api-pkg-blurb">Five executable invariants carrying proof specs for the formal proof checker.</p>
+      <article class="api-item" data-api-key="laws:law_bt_node_index_valid">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">law_bt_node_index_valid</span>
+          <code>pub fn law_bt_node_index_valid(Int32, Int32) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>Behavior tree node Arena index stays within [0, node_count - 1].</p></div>
+      </article>
+      <article class="api-item" data-api-key="laws:law_hfsm_state_valid">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">law_hfsm_state_valid</span>
+          <code>pub fn law_hfsm_state_valid(Int32, Int32) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>HFSM active state id stays within [0, state_count - 1].</p></div>
+      </article>
+      <article class="api-item" data-api-key="laws:law_parallel_threshold">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">law_parallel_threshold</span>
+          <code>pub fn law_parallel_threshold(Int32, Int32) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>Parallel node success threshold lies within [1, child_count].</p></div>
+      </article>
+      <article class="api-item" data-api-key="laws:law_tick_dt_nonneg">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">law_tick_dt_nonneg</span>
+          <code>pub fn law_tick_dt_nonneg(Int32) -&gt; Bool</code>
+        </div>
+        <div class="api-desc"><p>Tick delta time in microseconds is non-negative.</p></div>
+      </article>
+      <article class="api-item" data-api-key="laws:law_utility_score_clamped">
+        <div class="api-sig">
+          <span class="api-kind k-fn">fn</span>
+          <span class="api-name">law_utility_score_clamped</span>
+          <code>pub fn law_utility_score_clamped(Int32) -&gt; Int32</code>
+        </div>
+        <div class="api-desc"><p>Utility score clamped to [0, 1000] millis stays bounded.</p></div>
+      </article>
+    </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="sheet">
+    <div class="foot">
+      <div class="big">Decide first.<br><i>Explain later.</i></div>
+      <div class="foot-side">
+        <p>A per-frame low-latency decision core in MoonBit: the tree, the ladder and the score, all behind an open Brain contract with zero network dependencies.</p>
+        <div class="foot-links">
+          <a href="index.html">Home</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="playground.html">Playground</a>
+          <a href="https://github.com/moonbitstack/moonmind">GitHub</a>
+          <a href="https://mooncakes.io/docs/moonbitstack/moonmind">mooncakes</a>
+        </div>
+      </div>
+    </div>
+    <div class="colophon"><span>moonbitstack/moonmind · per-frame decision core · Apache-2.0</span><span><a href="https://github.com/moonbitstack/moonmind">github.com/moonbitstack/moonmind</a></span></div>
+  </div>
+</footer>
+
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

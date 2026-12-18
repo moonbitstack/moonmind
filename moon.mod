@@ -10,10 +10,19 @@ license = "Apache-2.0"
 
 keywords = [
   "behavior-tree",
+  "behavior-tree-xml",
   "hfsm",
+  "hierarchical-state-machine",
+  "state-machine",
   "utility-ai",
+  "utility-scoring",
+  "decision-engine",
+  "decision-making",
+  "ai",
   "npc",
   "game-ai",
+  "agent",
+  "brain",
   "robotics",
   "moonbit",
 ]
