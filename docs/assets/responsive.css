@@ -14,10 +14,13 @@
 
 @media (max-width: 940px) {
   .title-side { display: none; }
-  .hero-body { grid-template-columns: 1fr; gap: 26px; }
-  .collage { padding-bottom: 0; }
+  .hero-body { grid-template-columns: 1fr; gap: 24px; }
+  .hero-left, .hero-right { display: contents; }
+  .hero-copy { order: 1; }
+  .collage { order: 2; }
   .poster { transform: none; width: 100%; margin: 0; }
-  .recorder { position: relative; left: auto; bottom: auto; width: 100%; margin-top: -26px; margin-left: auto; max-width: 480px; transform: rotate(-.8deg); }
+  .recorder { order: 3; width: 100%; margin: 0; transform: none; }
+  .hero-figures { order: 4; width: 100%; }
   .cuts { grid-template-columns: 1fr; gap: 26px; }
   .cut::before { left: 20px !important; right: auto !important; }
   .flyer { grid-template-columns: 1fr; }
@@ -91,7 +94,7 @@
   .band .sheet { padding-inline: 0; }
   .poster { padding: 11px 10px 9px; }
   .poster-head { font-size: 8px; letter-spacing: .08em; }
-  .recorder { margin-top: -12px; min-width: 0; padding: 10px 9px 8px; }
+  .recorder { padding: 10px 9px 8px; }
   .cuts { gap: 22px; }
   .cut { padding: 20px 15px 16px; box-shadow: 6px 6px 0 var(--ink); }
   .cut .idx b { font-size: 48px; }

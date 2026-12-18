@@ -130,6 +130,14 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
   padding-top: 24px;
   align-items: start;
 }
+.hero-left,
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hero-left { gap: 22px; }
+.hero-right { gap: 24px; }
 .hero-copy p {
   margin: 0 0 20px;
   font-size: 19px;
@@ -202,11 +210,10 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
 .hero-links a.hot:hover { background: var(--yellow); }
 .hero-figures {
   display: grid;
-  grid-template-columns: repeat(4, max-content);
-  gap: 16px 34px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 20px;
   border-top: 2px solid var(--ink);
-  padding-top: 16px;
-  justify-content: start;
+  padding-top: 13px;
 }
 .fig { display: flex; flex-direction: column; }
 .fig b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 42px; line-height: .9; letter-spacing: .01em; }
@@ -221,8 +228,8 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
   margin-top: 5px;
 }
 
-/* hero collage */
-.collage { position: relative; padding: 0 0 72px 0; min-width: 0; }
+/* hero collage: poster and recorder are separate plates, never layered */
+.collage { min-width: 0; }
 .poster {
   position: relative;
   border: 2.5px solid var(--ink);
@@ -230,9 +237,8 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
   box-shadow: 10px 10px 0 var(--ink);
   padding: 14px 14px 12px;
   overflow: hidden;
-  transform: rotate(.8deg);
-  width: 95%;
-  margin-left: auto;
+  transform: rotate(.5deg);
+  width: 100%;
 }
 .poster::before {
   content: "";
@@ -273,17 +279,16 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
 .poster-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .recorder {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 58%;
-  min-width: 300px;
+  position: relative;
+  align-self: flex-end;
+  width: 80%;
+  min-width: 0;
   border: 2.5px solid var(--ink);
   background: #15120e;
   color: #f4ebd5;
   padding: 13px 13px 10px;
   box-shadow: 7px 7px 0 var(--spot);
-  transform: rotate(-1.6deg);
+  transform: rotate(-.5deg);
 }
 .rc-head {
   display: flex;
