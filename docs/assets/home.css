@@ -1,6 +1,6 @@
 /* Homepage: poster hero, instrument collage, signal band, three cuts, flyer. */
 
-.hero { padding: 34px 0 10px; }
+.hero { padding: 18px 0 10px; }
 .kicker {
   display: flex;
   align-items: center;
@@ -19,12 +19,12 @@
 .kicker .dot { width: 9px; height: 9px; background: var(--blue); display: inline-block; border-radius: 50%; }
 .kicker .k-right { margin-left: auto; }
 
-.title-zone { position: relative; margin-top: 18px; }
+.title-zone { position: relative; margin-top: 12px; }
 h1 {
   font-family: "Anton", sans-serif;
   font-weight: 400;
-  font-size: clamp(64px, 14vw, 204px);
-  line-height: .86;
+  font-size: clamp(48px, 9.4vw, 132px);
+  line-height: .88;
   letter-spacing: -.012em;
   text-transform: uppercase;
   margin: 0;
@@ -125,9 +125,9 @@ html[data-theme="dark"] h1 .not { text-shadow: .028em .028em 0 var(--paper-2); }
   display: grid;
   grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
   gap: 44px;
-  margin-top: 22px;
+  margin-top: 16px;
   border-top: 2px solid var(--ink);
-  padding-top: 24px;
+  padding-top: 18px;
   align-items: start;
 }
 .hero-left,
