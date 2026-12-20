@@ -189,6 +189,10 @@ test "readme_custom_brain" {
 
 The project site at [moonbitstack.github.io/moonmind](https://moonbitstack.github.io/moonmind/) runs the library compiled to JavaScript: the decision machine ticks a tree, a state ladder and a utility selector on three perception dials, the decision terrain draws the utility envelope over threat × distance, and the playground plays a scripted 60-frame reel through the same engine.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_mind_ref.py`, `moon test` conformance suite.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
