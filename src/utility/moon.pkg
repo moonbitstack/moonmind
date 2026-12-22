@@ -1,4 +1,6 @@
 import {
   "moonbitstack/moonmind/spec",
+  "moonbitstack/moonrand",
+  "moonbitstack/moonrand/contract",
   "moonbitlang/core/math",
 }

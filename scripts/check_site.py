@@ -36,6 +36,10 @@ PACKAGES = [
     ("bt", ROOT / "src" / "bt" / "pkg.generated.mbti"),
     ("hfsm", ROOT / "src" / "hfsm" / "pkg.generated.mbti"),
     ("utility", ROOT / "src" / "utility" / "pkg.generated.mbti"),
+    ("goap", ROOT / "src" / "goap" / "pkg.generated.mbti"),
+    ("htn", ROOT / "src" / "htn" / "pkg.generated.mbti"),
+    ("tactic", ROOT / "src" / "tactic" / "pkg.generated.mbti"),
+    ("mcts", ROOT / "src" / "mcts" / "pkg.generated.mbti"),
     ("laws", ROOT / "src" / "laws" / "pkg.generated.mbti"),
 ]
 

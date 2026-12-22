@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/goap"
+
+import {
+  "moonbitstack/moonmind/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GoapAction {
+  name : String
+  cost : Double
+  preconditions : WorldState
+  effects : WorldState
+  execute_fn : ((Double, @spec.Blackboard) -> @spec.Status)?
+}
+pub fn GoapAction::cost(Self) -> Double
+pub fn GoapAction::name(Self) -> String
+pub fn GoapAction::new(String, cost? : Double, preconditions? : WorldState, effects? : WorldState, execute_fn? : (Double, @spec.Blackboard) -> @spec.Status) -> Self
+
+pub struct GoapBrain {
+  planner : GoapPlanner
+  actions : Array[GoapAction]
+  goal : GoapGoal
+  sense_fn : (@spec.Blackboard) -> WorldState
+  mut active_plan : Array[String]
+  mut step_idx : Int32
+  mut replans : Int32
+}
+pub fn GoapBrain::current_plan(Self) -> Array[String]
+pub fn GoapBrain::new(GoapPlanner, Array[GoapAction], GoapGoal, (@spec.Blackboard) -> WorldState) -> Self
+pub fn GoapBrain::replan_count(Self) -> Int32
+pub impl @spec.Brain for GoapBrain
+
+pub struct GoapGoal {
+  name : String
+  priority : Double
+  desired : WorldState
+}
+pub fn GoapGoal::new(String, WorldState, priority? : Double) -> Self
+
+pub struct GoapPlanner {
+  max_expansions : Int32
+}
+pub fn GoapPlanner::new(max_expansions? : Int32) -> Self
+pub fn GoapPlanner::plan(Self, WorldState, Array[GoapAction], GoapGoal) -> Array[String]?
+
+pub struct WorldState {
+  flags : Map[String, Bool]
+}
+pub fn WorldState::apply(Self, Self) -> Self
+pub fn WorldState::clone(Self) -> Self
+pub fn WorldState::distance_to(Self, Self) -> Int32
+pub fn WorldState::from_entries(Array[(String, Bool)]) -> Self
+pub fn WorldState::get(Self, String) -> Bool
+pub fn WorldState::new() -> Self
+pub fn WorldState::satisfies(Self, Self) -> Bool
+pub fn WorldState::set(Self, String, Bool) -> Unit
+
+// Type aliases
+
+// Traits

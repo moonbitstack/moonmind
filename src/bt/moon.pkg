@@ -3,4 +3,5 @@ import {
   "moonbitstack/moonstl/seq",
   "moonbitstack/moonxml",
   "moonbitstack/moonxml/xml",
+  "moonbitlang/core/string",
 }

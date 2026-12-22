@@ -1,3 +1,9 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+// Infinite Axis Utility System with Dave Mark compensation factor, momentum
+// inertia anti-thrashing, deterministic Top-K softmax sampling, and async slot.
+
 ///|
 /// Response curve mapping a normalised consideration input to `[0.0, 1.0]`.
 #derive(Eq, Debug)
@@ -26,10 +32,6 @@ pub fn eval_curve(kind : CurveKind, x : Double) -> Double {
 
 ///|
 /// One weighted input to a utility action.
-///
-/// `input_fn` reads a raw value from the blackboard; the response curve is
-/// applied first and the weight becomes the exponent in the weighted power
-/// mean computed by `UtilityAction::score`.
 pub(all) struct Consideration {
   name : String
   weight : Double
@@ -46,10 +48,6 @@ pub(all) struct UtilityAction {
 
 ///|
 /// Scores the action with a weighted power mean of its considerations.
-///
-/// Each consideration contributes `v(x)^w` and the product is raised to
-/// `1 / sum(w)`. Non-positive weights fall back to `1.0`. An action without
-/// considerations scores `0.0`.
 pub fn UtilityAction::score(
   self : UtilityAction,
   bb : @spec.Blackboard,
@@ -73,6 +71,30 @@ pub fn UtilityAction::score(
 }
 
 ///|
+/// Scores the action using Dave Mark's Infinite Axis modification factor to
+/// prevent many high considerations from collapsing below fewer weak ones.
+pub fn UtilityAction::score_compensated(
+  self : UtilityAction,
+  bb : @spec.Blackboard,
+) -> Double {
+  let n = self.considerations.length()
+  if n == 0 {
+    return 0.0
+  }
+  let mut prod = 1.0
+  for con in self.considerations {
+    let v = eval_curve(con.curve, (con.input_fn)(bb))
+    prod = prod * v
+    if prod == 0.0 {
+      return 0.0
+    }
+  }
+  let mod_factor = 1.0 - 1.0 / n.to_double()
+  let make_up = (1.0 - prod) * mod_factor
+  prod + make_up * prod
+}
+
+///|
 /// Picks the highest-scoring action from a list of candidates.
 pub struct UtilitySelector {
   actions : Array[UtilityAction]
@@ -85,8 +107,7 @@ pub fn UtilitySelector::new(actions : Array[UtilityAction]) -> UtilitySelector {
 }
 
 ///|
-/// Returns `(action_name, score)` for the highest-scoring action, or `None`
-/// when the selector has no actions.
+/// Returns `(action_name, score)` for the highest-scoring action.
 pub fn UtilitySelector::select(
   self : UtilitySelector,
   bb : @spec.Blackboard,
@@ -100,6 +121,68 @@ pub fn UtilitySelector::select(
     }
   }
   best
+}
+
+///|
+/// Picks the highest compensated-score action while adding `inertia` momentum
+/// bonus to `current_action` to avoid rapid oscillating switches.
+pub fn UtilitySelector::select_with_inertia(
+  self : UtilitySelector,
+  bb : @spec.Blackboard,
+  current_action : String,
+  inertia~ : Double = 0.05,
+) -> (String, Double)? {
+  let mut best : (String, Double)? = None
+  for act in self.actions {
+    let base = act.score_compensated(bb)
+    let s = if act.name == current_action { base + inertia } else { base }
+    match best {
+      Some((_, bs)) => if s > bs { best = Some((act.name, s)) }
+      None => best = Some((act.name, s))
+    }
+  }
+  best
+}
+
+///|
+/// Samples one action from the top `k` compensated scores using softmax with
+/// `temperature` and explicit deterministic `rng`.
+pub fn[R : @contract.Rng] UtilitySelector::sample_topk(
+  self : UtilitySelector,
+  bb : @spec.Blackboard,
+  rng : R,
+  k~ : Int32 = 3,
+  temperature~ : Double = 0.25,
+) -> (String, Double)? {
+  if self.actions.is_empty() {
+    return None
+  }
+  let scored : Array[(String, Double)] = []
+  for act in self.actions {
+    scored.push((act.name, act.score_compensated(bb)))
+  }
+  scored.sort_by(fn(a, b) { b.1.compare(a.1) })
+  let limit = if k > 0 && k < scored.length() { k } else { scored.length() }
+  if temperature <= 0.0 || limit == 1 {
+    return Some(scored[0])
+  }
+  let max_s = scored[0].1
+  let weights : Array[Double] = []
+  let mut sum = 0.0
+  for i in 0..<limit {
+    let w = @math.exp((scored[i].1 - max_s) / temperature)
+    weights.push(w)
+    sum = sum + w
+  }
+  let r = @moonrand.random(rng) * sum
+  let mut cum = 0.0
+  for i in 0..<limit {
+    cum = cum + weights[i]
+    if r <= cum {
+      return Some(scored[i])
+    }
+  }
+  Some(scored[limit - 1])
 }
 
 ///|

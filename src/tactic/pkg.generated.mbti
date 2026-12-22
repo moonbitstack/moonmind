@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/tactic"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct InfluenceMap {
+  width : Int32
+  height : Int32
+  cells : Array[Double]
+  blocked : Array[Bool]
+}
+pub fn InfluenceMap::best_cell(Self) -> (Int32, Int32, Double)?
+pub fn InfluenceMap::clear(Self) -> Unit
+pub fn InfluenceMap::combine(Self, Double, Self, Double) -> Self
+pub fn InfluenceMap::get(Self, Int32, Int32) -> Double
+pub fn InfluenceMap::height(Self) -> Int32
+pub fn InfluenceMap::new(Int32, Int32) -> Self
+pub fn InfluenceMap::propagate(Self, steps? : Int32, decay? : Double, momentum? : Double) -> Unit
+pub fn InfluenceMap::sample_bilinear(Self, Double, Double) -> Double
+pub fn InfluenceMap::set_blocked(Self, Int32, Int32, Bool) -> Unit
+pub fn InfluenceMap::splat(Self, Int32, Int32, Double) -> Unit
+pub fn InfluenceMap::width(Self) -> Int32
+
+// Type aliases
+
+// Traits

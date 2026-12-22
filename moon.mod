@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmind"
 
-version = "0.1.2"
+version = "0.1.3"
 
 readme = "README.md"
 
@@ -16,6 +16,12 @@ keywords = [
   "state-machine",
   "utility-ai",
   "utility-scoring",
+  "goap",
+  "htn",
+  "mcts",
+  "alpha-beta",
+  "influence-map",
+  "planning",
   "decision-engine",
   "decision-making",
   "ai",
@@ -24,14 +30,14 @@ keywords = [
   "agent",
   "brain",
   "robotics",
-  "moonbit",
 ]
 
-description = "Per-frame low-latency decision AI: Arena behavior trees with BehaviorTree.CPP XML loader, StateSmith-style HFSM, utility AI and async Brain polling slot."
+description = "Per-frame low-latency decision AI: Arena behavior trees with BehaviorTree.CPP v4 XML loader, StateSmith-style HFSM, utility AI, GOAP, HTN, influence maps, MCTS/Alpha-Beta, and async Brain polling slot."
 
 source = "src"
 
 import {
+  "moonbitstack/moonrand@0.2.3",
   "moonbitstack/moonstl@0.6.1",
   "moonbitstack/moonxml@0.2.2",
 }

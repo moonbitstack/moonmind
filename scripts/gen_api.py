@@ -47,7 +47,31 @@ PACKAGES = [
         "utility",
         "utility",
         "moonbitstack/moonmind/utility",
-        "Utility scoring curves, considerations, selector and the non-blocking async decision slot.",
+        "Utility scoring curves, considerations, compensated inertia selection and async decision slot.",
+    ),
+    (
+        "goap",
+        "goap",
+        "moonbitstack/moonmind/goap",
+        "Canonical A* goal-oriented action planner (GOAP) and auto-replanning GoapBrain.",
+    ),
+    (
+        "htn",
+        "htn",
+        "moonbitstack/moonmind/htn",
+        "Hierarchical task network (HTN) planner with backtracking sandbox decomposition.",
+    ),
+    (
+        "tactic",
+        "tactic",
+        "moonbitstack/moonmind/tactic",
+        "2D spatial tactical influence maps with momentum decay propagation and layer blending.",
+    ),
+    (
+        "mcts",
+        "mcts",
+        "moonbitstack/moonmind/mcts",
+        "Open GameState contract, iterative-deepening Alpha-Beta pruning, and UCT MCTS.",
     ),
     (
         "laws",

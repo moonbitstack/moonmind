@@ -14,14 +14,31 @@ import {
 pub struct Hfsm {
   states : Array[StateDef]
   transitions : Array[Transition]
+  on_enter : Map[Int32, (@spec.Blackboard) -> Unit]
+  on_exit : Map[Int32, (@spec.Blackboard) -> Unit]
+  on_tick : Map[Int32, (Double, @spec.Blackboard) -> @spec.Status]
+  brains : Map[Int32, &@spec.Brain]
+  last_child : Map[Int32, Int32]
+  last_leaf : Map[Int32, Int32]
   mut current : Int32
   history : Array[Int32]
 }
 pub fn Hfsm::add_state(Self, String, parent? : Int32) -> Int32
 pub fn Hfsm::add_transition(Self, Int32, String, Int32, guard_fn? : (@spec.Blackboard) -> Bool) -> Unit
+pub fn Hfsm::attach_brain(Self, Int32, &@spec.Brain) -> Unit
 pub fn Hfsm::current_state(Self) -> Int32
 pub fn Hfsm::dispatch(Self, String, @spec.Blackboard) -> Bool
 pub fn Hfsm::new(initial? : Int32) -> Self
+pub fn Hfsm::restore_deep(Self, Int32, @spec.Blackboard) -> Bool
+pub fn Hfsm::restore_shallow(Self, Int32, @spec.Blackboard) -> Bool
+pub fn Hfsm::set_hooks(Self, Int32, on_enter? : (@spec.Blackboard) -> Unit, on_exit? : (@spec.Blackboard) -> Unit, on_tick? : (Double, @spec.Blackboard) -> @spec.Status) -> Unit
+pub fn Hfsm::tick(Self, Double, @spec.Blackboard) -> @spec.Status
+
+pub struct HfsmBrain {
+  machine : Hfsm
+}
+pub fn HfsmBrain::new(Hfsm) -> Self
+pub impl @spec.Brain for HfsmBrain
 
 #derive(Eq, @debug.Debug)
 pub struct StateDef {

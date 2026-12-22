@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/htn"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmind/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CompoundTask {
+  name : String
+  methods : Array[Method]
+}
+pub fn CompoundTask::new(String, Array[Method]) -> Self
+
+pub struct HtnBrain {
+  domain : HtnDomain
+  root : TaskRef
+  sense_fn : (@spec.Blackboard) -> HtnState
+  mut plan : Array[String]
+  mut cursor : Int32
+}
+pub fn HtnBrain::new(HtnDomain, TaskRef, (@spec.Blackboard) -> HtnState) -> Self
+pub impl @spec.Brain for HtnBrain
+
+pub struct HtnDomain {
+  primitives : Map[String, PrimitiveTask]
+  compounds : Map[String, CompoundTask]
+}
+pub fn HtnDomain::add_compound(Self, CompoundTask) -> Unit
+pub fn HtnDomain::add_primitive(Self, PrimitiveTask) -> Unit
+pub fn HtnDomain::new() -> Self
+pub fn HtnDomain::plan(Self, HtnState, TaskRef, max_depth? : Int32) -> HtnPlan?
+
+#derive(Eq, @debug.Debug)
+pub struct HtnPlan {
+  steps : Array[String]
+}
+pub fn HtnPlan::steps(Self) -> Array[String]
+
+pub struct HtnState {
+  flags : Map[String, Bool]
+}
+pub fn HtnState::clone(Self) -> Self
+pub fn HtnState::from_entries(Array[(String, Bool)]) -> Self
+pub fn HtnState::get(Self, String) -> Bool
+pub fn HtnState::new() -> Self
+pub fn HtnState::set(Self, String, Bool) -> Unit
+
+pub struct Method {
+  name : String
+  precondition : (HtnState) -> Bool
+  subtasks : Array[TaskRef]
+}
+pub fn Method::new(String, Array[TaskRef], precondition? : (HtnState) -> Bool) -> Self
+
+pub struct PrimitiveTask {
+  name : String
+  precondition : (HtnState) -> Bool
+  effect : (HtnState) -> Unit
+  execute_fn : ((Double, @spec.Blackboard) -> @spec.Status)?
+}
+pub fn PrimitiveTask::new(String, precondition? : (HtnState) -> Bool, effect? : (HtnState) -> Unit, execute_fn? : (Double, @spec.Blackboard) -> @spec.Status) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TaskRef {
+  Primitive(String)
+  Compound(String)
+}
+
+// Type aliases
+
+// Traits

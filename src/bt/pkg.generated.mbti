@@ -10,6 +10,8 @@ import {
 // Values
 pub fn parse_bt_xml(String) -> BehaviorTree raise BtError
 
+pub fn to_bt_xml(BehaviorTree, id? : String) -> String
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror BtError {
@@ -21,10 +23,12 @@ pub(all) suberror BtError {
 pub struct ActionRegistry {
   conditions : Map[String, (@spec.Blackboard) -> Bool]
   actions : Map[String, (Double, @spec.Blackboard) -> @spec.Status]
+  subtrees : Map[String, BehaviorTree]
 }
 pub fn ActionRegistry::new() -> Self
 pub fn ActionRegistry::register_action(Self, String, (Double, @spec.Blackboard) -> @spec.Status) -> Unit
 pub fn ActionRegistry::register_condition(Self, String, (@spec.Blackboard) -> Bool) -> Unit
+pub fn ActionRegistry::register_subtree(Self, String, BehaviorTree) -> Unit
 
 pub struct BehaviorTree {
   arena : @seq.Arena[BtNode]
@@ -32,22 +36,41 @@ pub struct BehaviorTree {
 }
 pub fn BehaviorTree::new(@seq.Arena[BtNode], @seq.ArenaId[BtNode]) -> Self
 pub fn BehaviorTree::tick(Self, Double, @spec.Blackboard, ActionRegistry) -> @spec.Status
+pub fn BehaviorTree::tick_instance(Self, BtInstance, Double, @spec.Blackboard, ActionRegistry) -> @spec.Status
 
 pub struct BtBrain {
   tree : BehaviorTree
   registry : ActionRegistry
+  instance : BtInstance
 }
 pub fn BtBrain::new(BehaviorTree, ActionRegistry) -> Self
 pub fn BtBrain::tick(Self, Double, @spec.Blackboard) -> @spec.Status
 pub impl @spec.Brain for BtBrain
 
+pub struct BtInstance {
+  timers : Map[Int32, Double]
+  running_child : Map[Int32, Int32]
+  mut active_leaf : String
+}
+pub fn BtInstance::last_leaf(Self) -> String
+pub fn BtInstance::new() -> Self
+pub fn BtInstance::reset(Self) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) enum BtNode {
   Sequence(Array[@seq.ArenaId[BtNode]])
+  ReactiveSequence(Array[@seq.ArenaId[BtNode]])
   Selector(Array[@seq.ArenaId[BtNode]])
+  ReactiveFallback(Array[@seq.ArenaId[BtNode]])
   Parallel(children~ : Array[@seq.ArenaId[BtNode]], success_threshold~ : Int32)
   Inverter(@seq.ArenaId[BtNode])
   Repeat(child~ : @seq.ArenaId[BtNode], times~ : Int32)
+  Retry(child~ : @seq.ArenaId[BtNode], max_tries~ : Int32)
+  Timeout(child~ : @seq.ArenaId[BtNode], secs~ : Double)
+  Cooldown(child~ : @seq.ArenaId[BtNode], secs~ : Double)
+  ForceSuccess(@seq.ArenaId[BtNode])
+  KeepRunning(@seq.ArenaId[BtNode])
+  SubTree(id~ : String, remap~ : Array[(String, String)])
   Condition(String)
   Action(String)
 }

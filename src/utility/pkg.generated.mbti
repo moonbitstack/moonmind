@@ -4,6 +4,7 @@ package "moonbitstack/moonmind/utility"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmind/spec",
+  "moonbitstack/moonrand/contract",
 }
 
 // Values
@@ -42,12 +43,15 @@ pub(all) struct UtilityAction {
   considerations : Array[Consideration]
 }
 pub fn UtilityAction::score(Self, @spec.Blackboard) -> Double
+pub fn UtilityAction::score_compensated(Self, @spec.Blackboard) -> Double
 
 pub struct UtilitySelector {
   actions : Array[UtilityAction]
 }
 pub fn UtilitySelector::new(Array[UtilityAction]) -> Self
+pub fn[R : @contract.Rng] UtilitySelector::sample_topk(Self, @spec.Blackboard, R, k? : Int32, temperature? : Double) -> (String, Double)?
 pub fn UtilitySelector::select(Self, @spec.Blackboard) -> (String, Double)?
+pub fn UtilitySelector::select_with_inertia(Self, @spec.Blackboard, String, inertia? : Double) -> (String, Double)?
 
 // Type aliases
 

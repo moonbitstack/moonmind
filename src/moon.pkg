@@ -6,4 +6,9 @@ import {
 
 import {
   "moonbitstack/moonmind/utility",
+  "moonbitstack/moonmind/goap",
+  "moonbitstack/moonmind/htn",
+  "moonbitstack/moonmind/tactic",
+  "moonbitstack/moonmind/mcts",
+  "moonbitstack/moonrand",
 } for "test"

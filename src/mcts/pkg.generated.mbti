@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonmind/mcts"
+
+import {
+  "moonbitstack/moonrand/contract",
+}
+
+// Values
+pub fn[S : GameState] alpha_beta(S, max_depth? : Int32) -> (Int32?, Double)
+
+// Errors
+
+// Types and methods
+pub struct Mcts {
+  c_uct : Double
+  iterations : Int32
+  rollout_limit : Int32
+}
+pub fn Mcts::new(c_uct? : Double, iterations? : Int32, rollout_limit? : Int32) -> Self
+pub fn[S : GameState, R : @contract.Rng] Mcts::search(Self, S, R) -> Int32?
+
+// Type aliases
+
+// Traits
+pub(open) trait GameState {
+  fn legal_moves(Self) -> Array[Int32]
+  fn apply_move(Self, Int32) -> Self
+  fn is_terminal(Self) -> Bool
+  fn evaluate(Self) -> Double
+  fn turn(Self) -> Int32
+  fn state_key(Self) -> UInt64
+}

@@ -27,11 +27,34 @@ pub fn Blackboard::get_float(Self, String, default? : Double) -> Double
 pub fn Blackboard::new() -> Self
 pub fn Blackboard::set(Self, String, BbValue) -> Unit
 
+pub struct DecisionTrace {
+  mut enabled : Bool
+  mut frame : Int64
+  events : Array[(Int64, TraceEvent)]
+}
+pub fn DecisionTrace::clear(Self) -> Unit
+pub fn DecisionTrace::frame_events(Self, Int64) -> Array[TraceEvent]
+pub fn DecisionTrace::is_enabled(Self) -> Bool
+pub fn DecisionTrace::len(Self) -> Int32
+pub fn DecisionTrace::new(enabled? : Bool) -> Self
+pub fn DecisionTrace::next_frame(Self) -> Unit
+pub fn DecisionTrace::record(Self, TraceEvent) -> Unit
+pub fn DecisionTrace::set_enabled(Self, Bool) -> Unit
+pub fn DecisionTrace::set_tracked(Self, Blackboard, String, BbValue) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Status {
   Running
   Success
   Failure
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TraceEvent {
+  Node(path~ : String, status~ : Status)
+  Transition(from~ : Int32, event~ : String, to~ : Int32)
+  Plan(goal~ : String, steps~ : Array[String])
+  Delta(key~ : String, value~ : BbValue)
 }
 
 // Type aliases
