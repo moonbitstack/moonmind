@@ -13,19 +13,22 @@ import {
 pub struct GoapAction {
   name : String
   cost : Double
+  cost_fn : ((WorldState) -> Double)?
   preconditions : WorldState
   effects : WorldState
   execute_fn : ((Double, @spec.Blackboard) -> @spec.Status)?
 }
 pub fn GoapAction::cost(Self) -> Double
+pub fn GoapAction::cost_in(Self, WorldState) -> Double
 pub fn GoapAction::name(Self) -> String
-pub fn GoapAction::new(String, cost? : Double, preconditions? : WorldState, effects? : WorldState, execute_fn? : (Double, @spec.Blackboard) -> @spec.Status) -> Self
+pub fn GoapAction::new(String, cost? : Double, cost_fn? : (WorldState) -> Double, preconditions? : WorldState, effects? : WorldState, execute_fn? : (Double, @spec.Blackboard) -> @spec.Status) -> Self
 
 pub struct GoapBrain {
   planner : GoapPlanner
   actions : Array[GoapAction]
-  goal : GoapGoal
+  goals : Array[GoapGoal]
   sense_fn : (@spec.Blackboard) -> WorldState
+  mut active_goal : Int32
   mut active_plan : Array[String]
   mut step_idx : Int32
   mut replans : Int32
@@ -33,6 +36,7 @@ pub struct GoapBrain {
 pub fn GoapBrain::current_plan(Self) -> Array[String]
 pub fn GoapBrain::new(GoapPlanner, Array[GoapAction], GoapGoal, (@spec.Blackboard) -> WorldState) -> Self
 pub fn GoapBrain::replan_count(Self) -> Int32
+pub fn GoapBrain::with_goals(GoapPlanner, Array[GoapAction], Array[GoapGoal], (@spec.Blackboard) -> WorldState) -> Self
 pub impl @spec.Brain for GoapBrain
 
 pub struct GoapGoal {
@@ -50,15 +54,18 @@ pub fn GoapPlanner::plan(Self, WorldState, Array[GoapAction], GoapGoal) -> Array
 
 pub struct WorldState {
   flags : Map[String, Bool]
+  nums : Map[String, Int32]
 }
 pub fn WorldState::apply(Self, Self) -> Self
 pub fn WorldState::clone(Self) -> Self
 pub fn WorldState::distance_to(Self, Self) -> Int32
 pub fn WorldState::from_entries(Array[(String, Bool)]) -> Self
 pub fn WorldState::get(Self, String) -> Bool
+pub fn WorldState::get_num(Self, String) -> Int32
 pub fn WorldState::new() -> Self
 pub fn WorldState::satisfies(Self, Self) -> Bool
 pub fn WorldState::set(Self, String, Bool) -> Unit
+pub fn WorldState::set_num(Self, String, Int32) -> Unit
 
 // Type aliases
 

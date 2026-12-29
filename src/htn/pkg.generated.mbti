@@ -7,6 +7,7 @@ import {
 }
 
 // Values
+pub fn compare_mtr(Array[Int32], Array[Int32]) -> Int32
 
 // Errors
 
@@ -22,24 +23,33 @@ pub struct HtnBrain {
   root : TaskRef
   sense_fn : (@spec.Blackboard) -> HtnState
   mut plan : Array[String]
+  mut last_mtr : Array[Int32]
   mut cursor : Int32
+  mut preempt_count : Int32
 }
+pub fn HtnBrain::last_mtr(Self) -> Array[Int32]
 pub fn HtnBrain::new(HtnDomain, TaskRef, (@spec.Blackboard) -> HtnState) -> Self
+pub fn HtnBrain::preempt_count(Self) -> Int32
+pub fn HtnBrain::reevaluate(Self, @spec.Blackboard) -> Bool
 pub impl @spec.Brain for HtnBrain
 
 pub struct HtnDomain {
   primitives : Map[String, PrimitiveTask]
   compounds : Map[String, CompoundTask]
+  slots : Map[String, TaskRef]
 }
 pub fn HtnDomain::add_compound(Self, CompoundTask) -> Unit
 pub fn HtnDomain::add_primitive(Self, PrimitiveTask) -> Unit
+pub fn HtnDomain::mount_slot(Self, String, TaskRef) -> Unit
 pub fn HtnDomain::new() -> Self
 pub fn HtnDomain::plan(Self, HtnState, TaskRef, max_depth? : Int32) -> HtnPlan?
 
 #derive(Eq, @debug.Debug)
 pub struct HtnPlan {
   steps : Array[String]
+  mtr : Array[Int32]
 }
+pub fn HtnPlan::mtr(Self) -> Array[Int32]
 pub fn HtnPlan::steps(Self) -> Array[String]
 
 pub struct HtnState {
@@ -70,6 +80,7 @@ pub fn PrimitiveTask::new(String, precondition? : (HtnState) -> Bool, effect? : 
 pub(all) enum TaskRef {
   Primitive(String)
   Compound(String)
+  Slot(String)
 }
 
 // Type aliases

@@ -2,13 +2,27 @@
 package "moonbitstack/moonmind/laws"
 
 // Values
-pub fn law_bt_node_index_valid(Int32, Int32) -> Bool
+pub fn law_bt_recursion_bounded(Int32, Int32) -> Int32
 
-pub fn law_hfsm_state_valid(Int32, Int32) -> Bool
+pub fn law_bucket_priority_dominates(Int32, Int32, Int32, Int32) -> Bool
 
-pub fn law_parallel_threshold(Int32, Int32) -> Bool
+pub fn law_goap_heuristic_consistent(Int32, Int32, Int32, Int32) -> Bool
 
-pub fn law_tick_dt_nonneg(Int32) -> Bool
+pub fn law_inertia_preserves_order(Int32, Int32, Int32) -> Bool
+
+pub fn law_mtr_irreflexive(Int32, Int32, Int32) -> Bool
+
+pub fn law_mtr_transitive(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_parallel_threshold_exhaustive(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_parallel_threshold_mutex(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_tt_lower_cutoff_sound(Int32, Int32, Int32) -> Bool
+
+pub fn law_tt_upper_cutoff_sound(Int32, Int32, Int32) -> Bool
+
+pub fn law_tt_window_narrow_monotone(Int32, Int32, Int32) -> Bool
 
 pub fn law_utility_score_clamped(Int32) -> Int32
 

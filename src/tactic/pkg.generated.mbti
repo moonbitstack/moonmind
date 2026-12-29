@@ -24,6 +24,30 @@ pub fn InfluenceMap::set_blocked(Self, Int32, Int32, Bool) -> Unit
 pub fn InfluenceMap::splat(Self, Int32, Int32, Double) -> Unit
 pub fn InfluenceMap::width(Self) -> Int32
 
+pub(all) struct TacticalLayer {
+  map : InfluenceMap
+  weight : Double
+}
+
+pub struct TacticalQuery {
+  width : Int32
+  height : Int32
+  layers : Array[TacticalLayer]
+  mut origin : (Int32, Int32)?
+  mut max_dist : Double
+  mut ideal_dist : Double
+  mut dist_weight : Double
+  mut target : (Int32, Int32)?
+  mut los_fn : ((Int32, Int32) -> Bool)?
+  mut require_los : Bool
+}
+pub fn TacticalQuery::add_layer(Self, InfluenceMap, Double) -> Unit
+pub fn TacticalQuery::evaluate(Self, top_k? : Int32) -> Array[(Int32, Int32, Double)]
+pub fn TacticalQuery::new(Int32, Int32) -> Self
+pub fn TacticalQuery::prefer_distance(Self, Int32, Int32, Double, weight? : Double) -> Unit
+pub fn TacticalQuery::with_los(Self, (Int32, Int32) -> Bool, require? : Bool) -> Unit
+pub fn TacticalQuery::within_range(Self, Int32, Int32, Double) -> Unit
+
 // Type aliases
 
 // Traits

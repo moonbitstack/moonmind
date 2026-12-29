@@ -3,29 +3,50 @@ package "moonbitstack/moonmind/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
 }
 
 // Values
+pub fn check_budget(Int32, Int32) -> Unit raise MindError
+
+pub fn check_recursion_limit(Int32, Int32) -> Unit raise MindError
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MindError {
+  Refused(String)
+  Exceeded(String)
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug)
 pub(all) enum BbValue {
   Bool(Bool)
   Int(Int32)
+  Int64(Int64)
   Float(Double)
+  Vec2(Double, Double)
+  Vec3(Double, Double, Double)
   Str(String)
 }
 
 pub struct Blackboard {
   entries : Map[String, BbValue]
+  versions : Map[String, Int64]
+  parent : Blackboard?
 }
+#alias("_[_]")
 pub fn Blackboard::get(Self, String) -> BbValue?
 pub fn Blackboard::get_bool(Self, String) -> Bool
 pub fn Blackboard::get_float(Self, String, default? : Double) -> Double
+pub fn Blackboard::get_int(Self, String, default? : Int32) -> Int32
+pub fn Blackboard::get_int64(Self, String, default? : Int64) -> Int64
+pub fn Blackboard::get_str(Self, String, default? : String) -> String
 pub fn Blackboard::new() -> Self
+#alias("_[_]=_")
 pub fn Blackboard::set(Self, String, BbValue) -> Unit
+pub fn Blackboard::version_of(Self, String) -> Int64
+pub fn Blackboard::with_parent(Self) -> Self
 
 pub struct DecisionTrace {
   mut enabled : Bool
@@ -41,6 +62,29 @@ pub fn DecisionTrace::next_frame(Self) -> Unit
 pub fn DecisionTrace::record(Self, TraceEvent) -> Unit
 pub fn DecisionTrace::set_enabled(Self, Bool) -> Unit
 pub fn DecisionTrace::set_tracked(Self, Blackboard, String, BbValue) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MindConfig {
+  limits : MindLimits
+  c_uct : Double
+  inertia : Double
+  temperature : Double
+}
+pub fn MindConfig::preset() -> Self
+pub fn MindConfig::resolve(config? : Self, max_expansions? : Int32, max_htn_depth? : Int32, max_bt_recursion? : Int32, max_ab_depth? : Int32, mcts_iterations? : Int32, trace_capacity? : Int32, c_uct? : Double, inertia? : Double, temperature? : Double) -> Self
+pub impl @moonknob.Mergeable for MindConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MindLimits {
+  max_expansions : Int32
+  max_htn_depth : Int32
+  max_bt_recursion : Int32
+  max_ab_depth : Int32
+  mcts_iterations : Int32
+  trace_capacity : Int32
+}
+pub fn MindLimits::preset() -> Self
+pub impl @moonknob.Mergeable for MindLimits
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Status {

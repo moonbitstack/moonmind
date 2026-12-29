@@ -10,6 +10,8 @@ import {
 // Values
 pub fn eval_curve(CurveKind, Double) -> Double
 
+pub fn select_bucketed(Array[UtilityBucket], @spec.Blackboard, current_action? : String, inertia? : Double) -> (String, String, Double)?
+
 // Errors
 
 // Types and methods
@@ -22,6 +24,7 @@ pub fn AsyncDecisionSlot::new() -> Self
 pub fn AsyncDecisionSlot::poll(Self) -> @spec.Status
 pub fn AsyncDecisionSlot::request(Self, String) -> Unit
 pub fn AsyncDecisionSlot::resolve(Self, String) -> Unit
+pub fn AsyncDecisionSlot::take_result(Self) -> String?
 
 pub(all) struct Consideration {
   name : String
@@ -34,7 +37,12 @@ pub(all) struct Consideration {
 pub(all) enum CurveKind {
   Linear
   Quadratic
+  Polynomial(Double, Double, Double, Double)
   Logistic(Double)
+  Logit(Double)
+  Sine(Double)
+  Step(Double)
+  Piecewise(Array[(Double, Double)])
   Inverse
 }
 
@@ -44,6 +52,26 @@ pub(all) struct UtilityAction {
 }
 pub fn UtilityAction::score(Self, @spec.Blackboard) -> Double
 pub fn UtilityAction::score_compensated(Self, @spec.Blackboard) -> Double
+
+pub struct UtilityBrain {
+  buckets : Array[UtilityBucket]
+  executors : Map[String, &@spec.Brain]
+  inertia : Double
+  mut active_action : String
+  mut active_bucket : String
+}
+pub fn UtilityBrain::bind(Self, String, &@spec.Brain) -> Unit
+pub fn UtilityBrain::current_action(Self) -> String
+pub fn UtilityBrain::current_bucket(Self) -> String
+pub fn UtilityBrain::new(Array[UtilityBucket], inertia? : Double) -> Self
+pub impl @spec.Brain for UtilityBrain
+
+pub(all) struct UtilityBucket {
+  name : String
+  priority : Int32
+  threshold : Double
+  actions : Array[UtilityAction]
+}
 
 pub struct UtilitySelector {
   actions : Array[UtilityAction]

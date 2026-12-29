@@ -42,6 +42,13 @@ fn build_xml_node(
       }
       arena.alloc(BtNode::Sequence(cs))
     }
+    "SequenceStar" | "SequenceWithMemory" => {
+      let cs : Array[@seq.ArenaId[BtNode]] = []
+      for k in kids {
+        cs.push(build_xml_node(arena, k))
+      }
+      arena.alloc(BtNode::SequenceStar(cs))
+    }
     "ReactiveSequence" => {
       let cs : Array[@seq.ArenaId[BtNode]] = []
       for k in kids {
@@ -55,6 +62,13 @@ fn build_xml_node(
         cs.push(build_xml_node(arena, k))
       }
       arena.alloc(BtNode::Selector(cs))
+    }
+    "FallbackStar" | "FallbackWithMemory" => {
+      let cs : Array[@seq.ArenaId[BtNode]] = []
+      for k in kids {
+        cs.push(build_xml_node(arena, k))
+      }
+      arena.alloc(BtNode::FallbackStar(cs))
     }
     "ReactiveFallback" => {
       let cs : Array[@seq.ArenaId[BtNode]] = []
@@ -106,6 +120,42 @@ fn build_xml_node(
       }
       let secs = parse_double_attr(el, "sec", 1.0)
       arena.alloc(BtNode::Cooldown(child=build_xml_node(arena, kids[0]), secs~))
+    }
+    "IfThenElse" => {
+      if kids.length() < 3 {
+        raise EmptyTree
+      }
+      arena.alloc(
+        BtNode::IfThenElse(
+          cond=build_xml_node(arena, kids[0]),
+          then_id=build_xml_node(arena, kids[1]),
+          else_id=build_xml_node(arena, kids[2]),
+        ),
+      )
+    }
+    "WhileDoElse" => {
+      if kids.length() < 3 {
+        raise EmptyTree
+      }
+      arena.alloc(
+        BtNode::WhileDoElse(
+          cond=build_xml_node(arena, kids[0]),
+          then_id=build_xml_node(arena, kids[1]),
+          else_id=build_xml_node(arena, kids[2]),
+        ),
+      )
+    }
+    "ForceFailure" => {
+      if kids.length() == 0 {
+        raise EmptyTree
+      }
+      arena.alloc(BtNode::ForceFailure(build_xml_node(arena, kids[0])))
+    }
+    "RunOnce" => {
+      if kids.length() == 0 {
+        raise EmptyTree
+      }
+      arena.alloc(BtNode::RunOnce(build_xml_node(arena, kids[0])))
     }
     "ForceSuccess" => {
       if kids.length() == 0 {
@@ -194,6 +244,13 @@ fn write_xml_node(
       }
       buf.write_string("</Sequence>")
     }
+    SequenceStar(cs) => {
+      buf.write_string("<SequenceStar>")
+      for c in cs {
+        write_xml_node(buf, arena, c)
+      }
+      buf.write_string("</SequenceStar>")
+    }
     ReactiveSequence(cs) => {
       buf.write_string("<ReactiveSequence>")
       for c in cs {
@@ -207,6 +264,13 @@ fn write_xml_node(
         write_xml_node(buf, arena, c)
       }
       buf.write_string("</Selector>")
+    }
+    FallbackStar(cs) => {
+      buf.write_string("<FallbackStar>")
+      for c in cs {
+        write_xml_node(buf, arena, c)
+      }
+      buf.write_string("</FallbackStar>")
     }
     ReactiveFallback(cs) => {
       buf.write_string("<ReactiveFallback>")
@@ -256,6 +320,30 @@ fn write_xml_node(
       buf.write_string("\">")
       write_xml_node(buf, arena, child)
       buf.write_string("</Cooldown>")
+    }
+    IfThenElse(cond~, then_id~, else_id~) => {
+      buf.write_string("<IfThenElse>")
+      write_xml_node(buf, arena, cond)
+      write_xml_node(buf, arena, then_id)
+      write_xml_node(buf, arena, else_id)
+      buf.write_string("</IfThenElse>")
+    }
+    WhileDoElse(cond~, then_id~, else_id~) => {
+      buf.write_string("<WhileDoElse>")
+      write_xml_node(buf, arena, cond)
+      write_xml_node(buf, arena, then_id)
+      write_xml_node(buf, arena, else_id)
+      buf.write_string("</WhileDoElse>")
+    }
+    ForceFailure(c) => {
+      buf.write_string("<ForceFailure>")
+      write_xml_node(buf, arena, c)
+      buf.write_string("</ForceFailure>")
+    }
+    RunOnce(c) => {
+      buf.write_string("<RunOnce>")
+      write_xml_node(buf, arena, c)
+      buf.write_string("</RunOnce>")
     }
     ForceSuccess(c) => {
       buf.write_string("<ForceSuccess>")

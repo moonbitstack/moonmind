@@ -1,106 +1,18 @@
 // Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
 
-// Adversarial and single-agent game tree search: open `GameState` contract,
-// iterative-deepening Alpha-Beta pruning with transposition table, and UCT MCTS
-// with explicit deterministic RNG injection.
+// Monte Carlo Tree Search: classic UCT with deterministic rollouts and
+// AlphaZero-style PUCT accepting an external `StateEvaluator[S]` policy/value
+// hook (e.g. from moondl/mooninfer or a domain heuristic).
 
 ///|
-/// Open contract for deterministic turn-based game or planning states.
-pub(open) trait GameState {
-  /// Returns legal action identifiers from this state.
-  fn legal_moves(Self) -> Array[Int32]
-  /// Applies `mv` and returns the successor state.
-  fn apply_move(Self, Int32) -> Self
-  /// Returns `true` when the game has ended.
-  fn is_terminal(Self) -> Bool
-  /// Evaluates the state from the perspective of player `0` (`> 0` favours player 0).
-  fn evaluate(Self) -> Double
-  /// Returns the active player index (`0` maximizing, `1` minimizing).
-  fn turn(Self) -> Int32
-  /// Returns a compact cache key identifying this state.
-  fn state_key(Self) -> UInt64
-}
-
-///|
-priv struct TtEntry {
-  depth : Int32
-  score : Double
-}
-
-///|
-/// Searches the game tree using iterative-deepening Alpha-Beta pruning with a
-/// transposition table, returning `(best_move, best_score)`.
-pub fn[S : GameState] alpha_beta(
-  root : S,
-  max_depth~ : Int32 = 6,
-) -> (Int32?, Double) {
-  let tt : Map[UInt64, TtEntry] = Map([])
-  fn search(s : S, depth : Int32, alpha : Double, beta : Double) -> Double {
-    if depth <= 0 || s.is_terminal() {
-      return s.evaluate()
-    }
-    let key = s.state_key()
-    match tt.get(key) {
-      Some(hit) => if hit.depth >= depth { return hit.score }
-      None => ()
-    }
-    let moves = s.legal_moves()
-    if moves.is_empty() {
-      return s.evaluate()
-    }
-    let mut a = alpha
-    let mut b = beta
-    let is_max = s.turn() == 0
-    let mut best = if is_max { -1.0e30 } else { 1.0e30 }
-    for mv in moves {
-      let child = s.apply_move(mv)
-      let val = search(child, depth - 1, a, b)
-      if is_max {
-        if val > best {
-          best = val
-        }
-        if best > a {
-          a = best
-        }
-      } else {
-        if val < best {
-          best = val
-        }
-        if best < b {
-          b = best
-        }
-      }
-      if a >= b {
-        break
-      }
-    }
-    tt[key] = { depth, score: best, }
-    best
-  }
-
-  let moves = root.legal_moves()
-  if moves.is_empty() || root.is_terminal() {
-    return (None, root.evaluate())
-  }
-  let is_max = root.turn() == 0
-  let mut best_mv = moves[0]
-  let mut best_val = root.evaluate()
-  for d in 1..<=max_depth {
-    let mut cur_mv = moves[0]
-    let mut cur_val = if is_max { -1.0e30 } else { 1.0e30 }
-    for mv in moves {
-      let child = root.apply_move(mv)
-      let v = search(child, d - 1, -1.0e30, 1.0e30)
-      if (is_max && v > cur_val) || (!is_max && v < cur_val) {
-        cur_val = v
-        cur_mv = mv
-      }
-    }
-    best_mv = cur_mv
-    best_val = cur_val
-  }
-  (Some(best_mv), best_val)
+/// Policy/value evaluation hook injecting action priors and leaf evaluations
+/// into PUCT MCTS without coupling `moonmind` to tensor runtimes.
+pub(all) struct StateEvaluator[S] {
+  /// Returns leaf value from player `0`'s perspective (`> 0` favours player 0).
+  evaluate : (S) -> Double
+  /// Returns prior probabilities aligned with `moves` (need not sum to 1).
+  priors : (S, Array[Int32]) -> Array[Double]
 }
 
 ///|
@@ -108,6 +20,7 @@ priv struct MctsNode[S] {
   state : S
   parent : Int32
   mv : Int32
+  prior : Double
   untried : Array[Int32]
   children : Array[Int32]
   mut visits : Int32
@@ -115,7 +28,7 @@ priv struct MctsNode[S] {
 }
 
 ///|
-/// UCT Monte Carlo Tree Search planner with configurable exploration constant.
+/// UCT / PUCT Monte Carlo Tree Search planner.
 pub struct Mcts {
   c_uct : Double
   iterations : Int32
@@ -149,6 +62,7 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
       state: root,
       parent: -1,
       mv: -1,
+      prior: 1.0,
       untried: root_moves,
       children: [],
       visits: 0,
@@ -156,17 +70,10 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
     },
   ]
   for _it in 0..<self.iterations {
-    // 1. Selection
     let mut idx = 0
     while nodes[idx].untried.is_empty() && !nodes[idx].children.is_empty() {
-      let parent_visits = nodes[idx].visits.to_double()
-      let log_n = @math.ln(
-        if parent_visits < 1.0 {
-          1.0
-        } else {
-          parent_visits
-        },
-      )
+      let pv = nodes[idx].visits.to_double()
+      let log_n = @math.ln(if pv < 1.0 { 1.0 } else { pv })
       let is_max = nodes[idx].state.turn() == 0
       let mut best_child = nodes[idx].children[0]
       let mut best_score = -1.0e30
@@ -196,7 +103,6 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
       }
       idx = best_child
     }
-    // 2. Expansion
     if !nodes[idx].untried.is_empty() && !nodes[idx].state.is_terminal() {
       let pick_i = (@moonrand.random(rng) *
       nodes[idx].untried.length().to_double()).to_int()
@@ -212,6 +118,7 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
         state: child_state,
         parent: idx,
         mv,
+        prior: 1.0,
         untried: if child_state.is_terminal() {
           []
         } else {
@@ -224,7 +131,6 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
       nodes[idx].children.push(child_idx)
       idx = child_idx
     }
-    // 3. Rollout
     let mut sim = nodes[idx].state
     let mut steps = 0
     while !sim.is_terminal() && steps < self.rollout_limit {
@@ -238,7 +144,6 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
       steps = steps + 1
     }
     let reward = sim.evaluate()
-    // 4. Backpropagation
     let mut cur = idx
     while cur >= 0 {
       nodes[cur].visits = nodes[cur].visits + 1
@@ -246,7 +151,113 @@ pub fn[S : GameState, R : @contract.Rng] Mcts::search(
       cur = nodes[cur].parent
     }
   }
-  // Return child with highest visit count.
+  let mut best_mv = nodes[0].children[0]
+  let mut best_v = nodes[best_mv].visits
+  for ci in nodes[0].children {
+    if nodes[ci].visits > best_v {
+      best_v = nodes[ci].visits
+      best_mv = ci
+    }
+  }
+  Some(nodes[best_mv].mv)
+}
+
+///|
+/// Runs AlphaZero-style PUCT MCTS using an external `StateEvaluator[S]` for
+/// action priors and leaf evaluations (no random rollouts).
+pub fn[S : GameState] Mcts::search_puct(
+  self : Mcts,
+  root : S,
+  evaluator : StateEvaluator[S],
+  c_puct~ : Double = 1.4,
+) -> Int32? {
+  let root_moves = root.legal_moves()
+  if root.is_terminal() || root_moves.is_empty() {
+    return None
+  }
+  let nodes : Array[MctsNode[S]] = [
+    {
+      state: root,
+      parent: -1,
+      mv: -1,
+      prior: 1.0,
+      untried: root_moves,
+      children: [],
+      visits: 0,
+      value_sum: 0.0,
+    },
+  ]
+  for _it in 0..<self.iterations {
+    let mut idx = 0
+    while !nodes[idx].children.is_empty() {
+      let sqrt_n = (nodes[idx].visits.to_double() + 1.0).sqrt()
+      let is_max = nodes[idx].state.turn() == 0
+      let mut best_child = nodes[idx].children[0]
+      let mut best_score = -1.0e30
+      for ci in nodes[idx].children {
+        let ch = nodes[ci]
+        let v = ch.visits.to_double()
+        let q = if v > 0.0 {
+          let mean = ch.value_sum / v
+          if is_max {
+            mean
+          } else {
+            -mean
+          }
+        } else {
+          0.0
+        }
+        let u = c_puct * ch.prior * sqrt_n / (1.0 + v)
+        if q + u > best_score {
+          best_score = q + u
+          best_child = ci
+        }
+      }
+      idx = best_child
+    }
+    let leaf_val = if nodes[idx].state.is_terminal() {
+      nodes[idx].state.evaluate()
+    } else {
+      let ms = nodes[idx].state.legal_moves()
+      if ms.is_empty() {
+        nodes[idx].state.evaluate()
+      } else {
+        let raw_p = (evaluator.priors)(nodes[idx].state, ms)
+        let mut psum = 0.0
+        for p in raw_p {
+          psum = psum + (if p > 0.0 { p } else { 0.0 })
+        }
+        for mi in 0..<ms.length() {
+          let mv = ms[mi]
+          let p = if psum > 0.0 && mi < raw_p.length() && raw_p[mi] > 0.0 {
+            raw_p[mi] / psum
+          } else {
+            1.0 / ms.length().to_double()
+          }
+          let child_state = nodes[idx].state.apply_move(mv)
+          let child_idx = nodes.length()
+          nodes.push({
+            state: child_state,
+            parent: idx,
+            mv,
+            prior: p,
+            untried: [],
+            children: [],
+            visits: 0,
+            value_sum: 0.0,
+          })
+          nodes[idx].children.push(child_idx)
+        }
+        (evaluator.evaluate)(nodes[idx].state)
+      }
+    }
+    let mut cur = idx
+    while cur >= 0 {
+      nodes[cur].visits = nodes[cur].visits + 1
+      nodes[cur].value_sum = nodes[cur].value_sum + leaf_val
+      cur = nodes[cur].parent
+    }
+  }
   let mut best_mv = nodes[0].children[0]
   let mut best_v = nodes[best_mv].visits
   for ci in nodes[0].children {

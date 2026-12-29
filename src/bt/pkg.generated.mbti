@@ -17,17 +17,21 @@ pub fn to_bt_xml(BehaviorTree, id? : String) -> String
 pub(all) suberror BtError {
   XmlParseError(String)
   EmptyTree
+  RecursionLimit(Int32)
 }
 
 // Types and methods
 pub struct ActionRegistry {
   conditions : Map[String, (@spec.Blackboard) -> Bool]
   actions : Map[String, (Double, @spec.Blackboard) -> @spec.Status]
+  on_halt : Map[String, (@spec.Blackboard) -> Unit]
   subtrees : Map[String, BehaviorTree]
 }
 pub fn ActionRegistry::new() -> Self
 pub fn ActionRegistry::register_action(Self, String, (Double, @spec.Blackboard) -> @spec.Status) -> Unit
+pub fn ActionRegistry::register_action_with_halt(Self, String, (Double, @spec.Blackboard) -> @spec.Status, (@spec.Blackboard) -> Unit) -> Unit
 pub fn ActionRegistry::register_condition(Self, String, (@spec.Blackboard) -> Bool) -> Unit
+pub fn ActionRegistry::register_halt(Self, String, (@spec.Blackboard) -> Unit) -> Unit
 pub fn ActionRegistry::register_subtree(Self, String, BehaviorTree) -> Unit
 
 pub struct BehaviorTree {
@@ -37,6 +41,7 @@ pub struct BehaviorTree {
 pub fn BehaviorTree::new(@seq.Arena[BtNode], @seq.ArenaId[BtNode]) -> Self
 pub fn BehaviorTree::tick(Self, Double, @spec.Blackboard, ActionRegistry) -> @spec.Status
 pub fn BehaviorTree::tick_instance(Self, BtInstance, Double, @spec.Blackboard, ActionRegistry) -> @spec.Status
+pub fn BehaviorTree::tick_instance_limited(Self, BtInstance, Double, @spec.Blackboard, ActionRegistry, max_recursion? : Int32) -> @spec.Status raise BtError
 
 pub struct BtBrain {
   tree : BehaviorTree
@@ -48,10 +53,17 @@ pub fn BtBrain::tick(Self, Double, @spec.Blackboard) -> @spec.Status
 pub impl @spec.Brain for BtBrain
 
 pub struct BtInstance {
-  timers : Map[Int32, Double]
-  running_child : Map[Int32, Int32]
+  timers : Map[UInt64, Double]
+  running_child : Map[UInt64, Int32]
+  run_once : Map[UInt64, @spec.Status]
+  branch_state : Map[UInt64, Int32]
+  running_leaves : Map[UInt64, String]
+  mut next_site : Int32
+  subtree_sites : Map[UInt64, Int32]
   mut active_leaf : String
+  mut halt_count : Int32
 }
+pub fn BtInstance::halt_count(Self) -> Int32
 pub fn BtInstance::last_leaf(Self) -> String
 pub fn BtInstance::new() -> Self
 pub fn BtInstance::reset(Self) -> Unit
@@ -59,9 +71,13 @@ pub fn BtInstance::reset(Self) -> Unit
 #derive(Eq, @debug.Debug)
 pub(all) enum BtNode {
   Sequence(Array[@seq.ArenaId[BtNode]])
+  SequenceStar(Array[@seq.ArenaId[BtNode]])
   ReactiveSequence(Array[@seq.ArenaId[BtNode]])
   Selector(Array[@seq.ArenaId[BtNode]])
+  FallbackStar(Array[@seq.ArenaId[BtNode]])
   ReactiveFallback(Array[@seq.ArenaId[BtNode]])
+  IfThenElse(cond~ : @seq.ArenaId[BtNode], then_id~ : @seq.ArenaId[BtNode], else_id~ : @seq.ArenaId[BtNode])
+  WhileDoElse(cond~ : @seq.ArenaId[BtNode], then_id~ : @seq.ArenaId[BtNode], else_id~ : @seq.ArenaId[BtNode])
   Parallel(children~ : Array[@seq.ArenaId[BtNode]], success_threshold~ : Int32)
   Inverter(@seq.ArenaId[BtNode])
   Repeat(child~ : @seq.ArenaId[BtNode], times~ : Int32)
@@ -69,7 +85,9 @@ pub(all) enum BtNode {
   Timeout(child~ : @seq.ArenaId[BtNode], secs~ : Double)
   Cooldown(child~ : @seq.ArenaId[BtNode], secs~ : Double)
   ForceSuccess(@seq.ArenaId[BtNode])
+  ForceFailure(@seq.ArenaId[BtNode])
   KeepRunning(@seq.ArenaId[BtNode])
+  RunOnce(@seq.ArenaId[BtNode])
   SubTree(id~ : String, remap~ : Array[(String, String)])
   Condition(String)
   Action(String)

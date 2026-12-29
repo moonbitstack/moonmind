@@ -326,10 +326,10 @@ println(<span class="s">"first=\{status_name(first)}, second=\{status_name(secon
       <section class="chapter" id="ch-proof">
         <div class="ch-head"><span class="ch-no">07</span><h2>Laws and commands</h2></div>
         <p class="deck">Executable invariants · the commands every release runs</p>
-        <p>The <code>laws</code> package states five executable invariants for indices, parallel thresholds, clamped utility scores, active state ids and tick deltas. They are ordinary public functions you can call from tests, and they carry proof specs used by <code>moon prove</code>.</p>
+        <p>The <code>laws</code> package states twelve executable invariants for clamped utility scores, parallel threshold mutual exclusion and exhaustiveness, transposition table cutoffs, HTN method traversal order, GOAP heuristic consistency, inertia, recursion limits, and bucket priority dominance. They are ordinary public functions you can call from tests, and they carry proof specs used by <code>moon prove</code>.</p>
         <div class="code-block xerox">
           <div class="xr-head"><span>Step 07 — <b>laws_check.mbt</b></span><button class="copy-btn" type="button" data-copy="auto" data-i18n="copy">Copy</button></div>
-<pre data-lang="mbt"><code>let legal = @laws.law_parallel_threshold(2, 3)
+<pre data-lang="mbt"><code>let legal = @laws.law_parallel_threshold_mutex(3, 2, 2, 1)
 let clamped = @laws.law_utility_score_clamped(1200)
 println(<span class="s">"threshold_ok=\{legal}, clamped=\{clamped}"</span>)</code></pre>
         </div>

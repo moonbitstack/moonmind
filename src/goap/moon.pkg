@@ -1,3 +1,4 @@
 import {
   "moonbitstack/moonmind/spec",
+  "moonbitstack/moonstl/heap",
 }

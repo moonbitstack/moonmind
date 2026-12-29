@@ -2,15 +2,25 @@
 package "moonbitstack/moonmind/mcts"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonrand/contract",
 }
 
 // Values
 pub fn[S : GameState] alpha_beta(S, max_depth? : Int32) -> (Int32?, Double)
 
+pub fn[S : GameState] pvs_alpha_beta(S, max_depth? : Int32, max_nodes? : Int32) -> (Int32?, Double, Int32)
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BoundKind {
+  Exact
+  Lower
+  Upper
+}
+
 pub struct Mcts {
   c_uct : Double
   iterations : Int32
@@ -18,6 +28,12 @@ pub struct Mcts {
 }
 pub fn Mcts::new(c_uct? : Double, iterations? : Int32, rollout_limit? : Int32) -> Self
 pub fn[S : GameState, R : @contract.Rng] Mcts::search(Self, S, R) -> Int32?
+pub fn[S : GameState] Mcts::search_puct(Self, S, StateEvaluator[S], c_puct? : Double) -> Int32?
+
+pub(all) struct StateEvaluator[S] {
+  evaluate : (S) -> Double
+  priors : (S, Array[Int32]) -> Array[Double]
+}
 
 // Type aliases
 
