@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmind"
 
-version = "0.2.0"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -37,8 +37,8 @@ description = "Per-frame low-latency decision AI: Arena behavior trees with Beha
 source = "src"
 
 import {
-  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonknob@0.5.1",
   "moonbitstack/moonrand@0.5.0",
-  "moonbitstack/moonstl@0.8.0",
-  "moonbitstack/moonxml@0.4.0",
+  "moonbitstack/moonstl@0.8.1",
+  "moonbitstack/moonxml@0.4.1",
 }
